@@ -40,6 +40,7 @@
       --badge-summ-bg: #e3f5f3; --badge-summ-text: #0f7a74; --badge-summ-dot: #1e9e98;
       --badge-cls-bg: #fdf1e3; --badge-cls-text: #a15c07; --badge-cls-dot: #d97e1f;
       --badge-auto-bg: #e5f0fb; --badge-auto-text: #1d5fa3; --badge-auto-dot: #2f7fd1;
+      --badge-multi-bg: #fbe8ef; --badge-multi-text: #a3285a; --badge-multi-dot: #d1467f;
       --ctrl-bg: #ffffff; --ctrl-text: #696d88; --ctrl-hover: #1a1d27;
     }
     /* Dark when system prefers dark */
@@ -53,6 +54,7 @@
         --badge-summ-bg: #163330; --badge-summ-text: #7fd6cd; --badge-summ-dot: #5cc8c2;
         --badge-cls-bg: #3a2a12; --badge-cls-text: #e8b869; --badge-cls-dot: #d99a3f;
         --badge-auto-bg: #1a2c42; --badge-auto-text: #7cb3e8; --badge-auto-dot: #5599d9;
+        --badge-multi-bg: #3d1a2a; --badge-multi-text: #ef9bbd; --badge-multi-dot: #e06d9b;
         --ctrl-bg: #1a1d27; --ctrl-text: #8b8fa8; --ctrl-hover: #e2e4ed;
       }
     }
@@ -66,6 +68,7 @@
       --badge-summ-bg: #163330; --badge-summ-text: #7fd6cd; --badge-summ-dot: #5cc8c2;
       --badge-cls-bg: #3a2a12; --badge-cls-text: #e8b869; --badge-cls-dot: #d99a3f;
       --badge-auto-bg: #1a2c42; --badge-auto-text: #7cb3e8; --badge-auto-dot: #5599d9;
+      --badge-multi-bg: #3d1a2a; --badge-multi-text: #ef9bbd; --badge-multi-dot: #e06d9b;
       --ctrl-bg: #1a1d27; --ctrl-text: #8b8fa8; --ctrl-hover: #e2e4ed;
     }
     [data-theme="light"] {
@@ -77,6 +80,7 @@
       --badge-summ-bg: #e3f5f3; --badge-summ-text: #0f7a74; --badge-summ-dot: #1e9e98;
       --badge-cls-bg: #fdf1e3; --badge-cls-text: #a15c07; --badge-cls-dot: #d97e1f;
       --badge-auto-bg: #e5f0fb; --badge-auto-text: #1d5fa3; --badge-auto-dot: #2f7fd1;
+      --badge-multi-bg: #fbe8ef; --badge-multi-text: #a3285a; --badge-multi-dot: #d1467f;
       --ctrl-bg: #ffffff; --ctrl-text: #696d88; --ctrl-hover: #1a1d27;
     }
 
@@ -191,6 +195,8 @@
     .badge-classification::before { background: var(--badge-cls-dot); }
     .badge-automation { background: var(--badge-auto-bg); color: var(--badge-auto-text); }
     .badge-automation::before { background: var(--badge-auto-dot); }
+    .badge-multi { background: var(--badge-multi-bg); color: var(--badge-multi-text); }
+    .badge-multi::before { background: var(--badge-multi-dot); }
     .facets { display: flex; flex-direction: column; gap: 0.55rem; margin: 0.15rem 0 0.1rem; }
     .facet { display: flex; flex-direction: column; gap: 0.35rem; }
     .facet-label {
@@ -392,6 +398,41 @@
       </div>
 
       <div class="card">
+        <span class="badge badge-multi" data-i18n="t.multi">Multi-agent</span>
+        <div class="card-title">TeamKit</div>
+        <div class="card-problem" data-i18n="c6.problem">One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.</div>
+        <div class="card-body" data-i18n="c6.body">A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.</div>
+        <div class="facets">
+          <div class="facet">
+            <div class="facet-label" data-i18n="facet.stack">Stack</div>
+            <div class="facet-row">
+              <span class="stack-chip">Claude Code</span>
+              <span class="stack-chip">Claude Code plugins</span>
+              <span class="stack-chip">Claude Code hooks</span>
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">pytest</span>
+            </div>
+          </div>
+          <div class="facet">
+            <div class="facet-label" data-i18n="facet.method">Method</div>
+            <div class="facet-row">
+              <span class="tag">Spec-Driven Development</span>
+              <span class="tag">Multi-agent team</span>
+              <span class="tag">User stories + Given/When/Then</span>
+              <span class="tag">Independent code review</span>
+              <span class="tag">Human-in-the-loop gates</span>
+              <span class="tag">Dry run &amp; undo</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-links">
+            <a class="card-link" style="padding: 0 1rem;" href="https://github.com/ioncat/teamkit" target="_blank" rel="noopener">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
         <span class="badge badge-summarization" data-i18n="t.summarization">Summarization</span>
         <div class="card-title">AI Onpage Summarizer</div>
         <div class="card-problem" data-i18n="c4.problem">Most web content doesn't deserve full reading — you need the gist first.</div>
@@ -457,7 +498,9 @@
         'c5.title': 'AI Career Agent',
         'c5.problem': 'Candidates apply without knowing their competitive fit — and submit CVs that don\'t address the employer\'s actual needs.',
         'c5.body': 'AI pipeline that flips the sequence: fit assessment before CV generation. Designed with PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) to adapt CV framing per role type. Fit × Attraction matrix gates CV generation. Flutter Desktop client with RSS auto-discovery, local notifications, and human-in-the-loop approval.',
-        't.case': 'Product case', 't.decisions': 'Decision records', 't.auto': 'Automation',
+        'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
+        'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
+        't.case': 'Product case', 't.decisions': 'Decision records', 't.multi': 'Multi-agent', 't.auto': 'Automation',
         't.classification': 'Classification', 't.summarization': 'Summarization', 't.dbrules': 'DB-enforced rules',
         'facet.stack': 'Stack', 'facet.method': 'Method',
         'link.view': 'GitHub →',
@@ -479,7 +522,9 @@
         'c5.title': 'AI Career Agent',
         'c5.problem': 'Кандидати подаються без розуміння свого конкурентного фіту — і надсилають CV, що не відповідають реальним потребам роботодавця.',
         'c5.body': 'AI пайплайн, що змінює послідовність: оцінка фіту перед генерацією CV. Спроектовано з PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) для адаптації подачі під тип ролі. Мультифазний Claude API пайплайн з prompt caching, матриця Fit × Attraction, Flutter Desktop клієнт із RSS-відкриттям і human-in-the-loop.',
-        't.case': 'Продуктовий кейс', 't.decisions': 'Записи рішень', 't.auto': 'Автоматизація',
+        'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
+        'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
+        't.case': 'Продуктовий кейс', 't.decisions': 'Записи рішень', 't.multi': 'Мультиагентна система', 't.auto': 'Автоматизація',
         't.classification': 'Класифікація', 't.summarization': 'Сумаризація', 't.dbrules': 'Правила на рівні БД',
         'facet.stack': 'Стек', 'facet.method': 'Метод',
         'link.view': 'GitHub →',
@@ -501,7 +546,9 @@
         'c5.title': 'AI Career Agent',
         'c5.problem': 'Кандидаты подаются без понимания своего конкурентного фита — и отправляют CV, не отвечающие реальным потребностям работодателя.',
         'c5.body': 'AI пайплайн, меняющий последовательность: оценка фита до генерации CV. Спроектировано с PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) для адаптации подачи под тип роли. Мультифазный Claude API пайплайн с prompt caching, матрица Fit × Attraction, Flutter Desktop клиент с RSS-обнаружением и human-in-the-loop.',
-        't.case': 'Продуктовый кейс', 't.decisions': 'Записи решений', 't.auto': 'Автоматизация',
+        'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
+        'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
+        't.case': 'Продуктовый кейс', 't.decisions': 'Записи решений', 't.multi': 'Мультиагентная система', 't.auto': 'Автоматизация',
         't.classification': 'Классификация', 't.summarization': 'Суммаризация', 't.dbrules': 'Правила на уровне БД',
         'facet.stack': 'Стек', 'facet.method': 'Метод',
         'link.view': 'GitHub →',
