@@ -37,10 +37,9 @@
       --tag-bg: #eceef8; --tag-text: #565978;
       --stack-bg: #f6f5fb; --stack-text: #4a4d68; --stack-border: #e2e0f3;
       --badge-bg: #ece9fa; --badge-text: #4d3fb0; --badge-dot: #6259c8;
-      --badge-summ-bg: #e3f5f3; --badge-summ-text: #0f7a74; --badge-summ-dot: #1e9e98;
-      --badge-cls-bg: #fdf1e3; --badge-cls-text: #a15c07; --badge-cls-dot: #d97e1f;
-      --badge-auto-bg: #e5f0fb; --badge-auto-text: #1d5fa3; --badge-auto-dot: #2f7fd1;
-      --badge-multi-bg: #fbe8ef; --badge-multi-text: #a3285a; --badge-multi-dot: #d1467f;
+      --badge-ext-bg: #e3f5f3; --badge-ext-text: #0f7a74; --badge-ext-dot: #1e9e98;
+      --badge-desk-bg: #e5f0fb; --badge-desk-text: #1d5fa3; --badge-desk-dot: #2f7fd1;
+      --badge-plug-bg: #fbe8ef; --badge-plug-text: #a3285a; --badge-plug-dot: #d1467f;
       --ctrl-bg: #ffffff; --ctrl-text: #696d88; --ctrl-hover: #1a1d27;
     }
     /* Dark when system prefers dark */
@@ -51,10 +50,9 @@
         --tag-bg: #22253a; --tag-text: #a0a4c0;
         --stack-bg: #1e2130; --stack-text: #b7bad4; --stack-border: #2d3048;
         --badge-bg: #2a2650; --badge-text: #b6a9f5; --badge-dot: #9b8ef0;
-        --badge-summ-bg: #163330; --badge-summ-text: #7fd6cd; --badge-summ-dot: #5cc8c2;
-        --badge-cls-bg: #3a2a12; --badge-cls-text: #e8b869; --badge-cls-dot: #d99a3f;
-        --badge-auto-bg: #1a2c42; --badge-auto-text: #7cb3e8; --badge-auto-dot: #5599d9;
-        --badge-multi-bg: #3d1a2a; --badge-multi-text: #ef9bbd; --badge-multi-dot: #e06d9b;
+        --badge-ext-bg: #163330; --badge-ext-text: #7fd6cd; --badge-ext-dot: #5cc8c2;
+        --badge-desk-bg: #1a2c42; --badge-desk-text: #7cb3e8; --badge-desk-dot: #5599d9;
+        --badge-plug-bg: #3d1a2a; --badge-plug-text: #ef9bbd; --badge-plug-dot: #e06d9b;
         --ctrl-bg: #1a1d27; --ctrl-text: #8b8fa8; --ctrl-hover: #e2e4ed;
       }
     }
@@ -65,10 +63,9 @@
       --tag-bg: #22253a; --tag-text: #a0a4c0;
       --stack-bg: #1e2130; --stack-text: #b7bad4; --stack-border: #2d3048;
       --badge-bg: #2a2650; --badge-text: #b6a9f5; --badge-dot: #9b8ef0;
-      --badge-summ-bg: #163330; --badge-summ-text: #7fd6cd; --badge-summ-dot: #5cc8c2;
-      --badge-cls-bg: #3a2a12; --badge-cls-text: #e8b869; --badge-cls-dot: #d99a3f;
-      --badge-auto-bg: #1a2c42; --badge-auto-text: #7cb3e8; --badge-auto-dot: #5599d9;
-      --badge-multi-bg: #3d1a2a; --badge-multi-text: #ef9bbd; --badge-multi-dot: #e06d9b;
+      --badge-ext-bg: #163330; --badge-ext-text: #7fd6cd; --badge-ext-dot: #5cc8c2;
+      --badge-desk-bg: #1a2c42; --badge-desk-text: #7cb3e8; --badge-desk-dot: #5599d9;
+      --badge-plug-bg: #3d1a2a; --badge-plug-text: #ef9bbd; --badge-plug-dot: #e06d9b;
       --ctrl-bg: #1a1d27; --ctrl-text: #8b8fa8; --ctrl-hover: #e2e4ed;
     }
     [data-theme="light"] {
@@ -77,10 +74,9 @@
       --tag-bg: #eceef8; --tag-text: #565978;
       --stack-bg: #f6f5fb; --stack-text: #4a4d68; --stack-border: #e2e0f3;
       --badge-bg: #ece9fa; --badge-text: #4d3fb0; --badge-dot: #6259c8;
-      --badge-summ-bg: #e3f5f3; --badge-summ-text: #0f7a74; --badge-summ-dot: #1e9e98;
-      --badge-cls-bg: #fdf1e3; --badge-cls-text: #a15c07; --badge-cls-dot: #d97e1f;
-      --badge-auto-bg: #e5f0fb; --badge-auto-text: #1d5fa3; --badge-auto-dot: #2f7fd1;
-      --badge-multi-bg: #fbe8ef; --badge-multi-text: #a3285a; --badge-multi-dot: #d1467f;
+      --badge-ext-bg: #e3f5f3; --badge-ext-text: #0f7a74; --badge-ext-dot: #1e9e98;
+      --badge-desk-bg: #e5f0fb; --badge-desk-text: #1d5fa3; --badge-desk-dot: #2f7fd1;
+      --badge-plug-bg: #fbe8ef; --badge-plug-text: #a3285a; --badge-plug-dot: #d1467f;
       --ctrl-bg: #ffffff; --ctrl-text: #696d88; --ctrl-hover: #1a1d27;
     }
 
@@ -177,7 +173,7 @@
     }
     .card-link { font-size: 0.82rem; font-weight: 500; color: var(--accent2); white-space: nowrap; }
 
-    /* ── Task badge + facets ── */
+    /* ── Product badge + facets ── */
     .badge {
       display: inline-flex; align-items: center; gap: 0.4em;
       align-self: flex-start;
@@ -187,16 +183,14 @@
       transition: background var(--transition), color var(--transition);
     }
     .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--badge-dot); }
-    .badge-case { background: var(--badge-bg); color: var(--badge-text); }
-    .badge-case::before { background: var(--badge-dot); }
-    .badge-summarization { background: var(--badge-summ-bg); color: var(--badge-summ-text); }
-    .badge-summarization::before { background: var(--badge-summ-dot); }
-    .badge-classification { background: var(--badge-cls-bg); color: var(--badge-cls-text); }
-    .badge-classification::before { background: var(--badge-cls-dot); }
-    .badge-automation { background: var(--badge-auto-bg); color: var(--badge-auto-text); }
-    .badge-automation::before { background: var(--badge-auto-dot); }
-    .badge-multi { background: var(--badge-multi-bg); color: var(--badge-multi-text); }
-    .badge-multi::before { background: var(--badge-multi-dot); }
+    .badge-web { background: var(--badge-bg); color: var(--badge-text); }
+    .badge-web::before { background: var(--badge-dot); }
+    .badge-extension { background: var(--badge-ext-bg); color: var(--badge-ext-text); }
+    .badge-extension::before { background: var(--badge-ext-dot); }
+    .badge-desktop { background: var(--badge-desk-bg); color: var(--badge-desk-text); }
+    .badge-desktop::before { background: var(--badge-desk-dot); }
+    .badge-plugin { background: var(--badge-plug-bg); color: var(--badge-plug-text); }
+    .badge-plugin::before { background: var(--badge-plug-dot); }
     .facets { display: flex; flex-direction: column; gap: 0.55rem; margin: 0.15rem 0 0.1rem; }
     .facet { display: flex; flex-direction: column; gap: 0.35rem; }
     .facet-label {
@@ -256,7 +250,7 @@
     <div class="cards">
 
       <div class="card">
-        <span class="badge badge-case" data-i18n="t.case">Product case</span>
+        <span class="badge badge-web">Web app · Product case</span>
         <div class="card-title" data-i18n="c1.title">Dental Scheduling MVP</div>
         <div class="card-problem" data-i18n="c1.problem">Small clinics run scheduling on Google Calendar — no role separation, no patient records, no booking rules. Double bookings and missed appointments are the norm.</div>
         <div class="card-body" data-i18n="c1.body">Full Product Owner case: problem discovery → 5 decision records → 28 user stories → working MVP. Appointment scheduling with availability enforcement, patient lifecycle, and role-based access — built on documented product decisions.</div>
@@ -291,7 +285,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-automation" data-i18n="t.auto">Automation</span>
+        <span class="badge badge-desktop">Desktop app · AI pipeline</span>
         <div class="card-title" data-i18n="c5.title">AI Career Agent</div>
         <div class="card-problem" data-i18n="c5.problem">A CV takes an hour. Whether it was worth it, you learn later.</div>
         <div class="card-body" data-i18n="c5.body">Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.</div>
@@ -329,7 +323,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-summarization" data-i18n="t.summarization">Summarization</span>
+        <span class="badge badge-web">Web app · Local AI</span>
         <div class="card-title">YT Summarizer</div>
         <div class="card-problem" data-i18n="c3.problem">You can't check if a video is worth watching without watching it.</div>
         <div class="card-body" data-i18n="c3.body">YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.</div>
@@ -366,7 +360,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-classification" data-i18n="t.classification">Classification</span>
+        <span class="badge badge-web">Web app · Local AI</span>
         <div class="card-title">Web Page Classifier</div>
         <div class="card-problem" data-i18n="c2.problem">Large link collections are unmanageable without consistent categorization.</div>
         <div class="card-body" data-i18n="c2.body">Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.</div>
@@ -385,6 +379,7 @@
           <div class="facet">
             <div class="facet-label" data-i18n="facet.method">Method</div>
             <div class="facet-row">
+              <span class="tag">Text classification</span>
               <span class="tag">Supervised learning</span>
               <span class="tag">AI model evaluation</span>
               <span class="tag">ETL pipeline</span>
@@ -402,7 +397,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-multi" data-i18n="t.multi">Multi-agent</span>
+        <span class="badge badge-plugin">Claude Code plugin · Multi-agent</span>
         <div class="card-title">TeamKit</div>
         <div class="card-problem" data-i18n="c6.problem">One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.</div>
         <div class="card-body" data-i18n="c6.body">A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.</div>
@@ -437,7 +432,7 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-summarization" data-i18n="t.summarization">Summarization</span>
+        <span class="badge badge-extension">Browser extension · Local AI</span>
         <div class="card-title">AI Onpage Summarizer</div>
         <div class="card-problem" data-i18n="c4.problem">Most web content doesn't deserve full reading — you need the gist first.</div>
         <div class="card-body" data-i18n="c4.body">Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.</div>
@@ -455,6 +450,7 @@
           <div class="facet">
             <div class="facet-label" data-i18n="facet.method">Method</div>
             <div class="facet-row">
+              <span class="tag">Summarization</span>
               <span class="tag">Content-extraction fallback</span>
               <span class="tag">Multi-turn chat</span>
               <span class="tag">Model curation</span>
@@ -504,8 +500,8 @@
         'c5.body': 'Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.',
         'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
         'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
-        't.case': 'Product case', 't.decisions': 'Decision records', 't.multi': 'Multi-agent', 't.auto': 'Automation',
-        't.classification': 'Classification', 't.summarization': 'Summarization', 't.dbrules': 'DB-enforced rules',
+        't.decisions': 'Decision records',
+        't.dbrules': 'DB-enforced rules',
         'facet.stack': 'Stack', 'facet.method': 'Method',
         'link.view': 'GitHub →',
       },
@@ -528,8 +524,8 @@
         'c5.body': 'AI пайплайн, що змінює послідовність: оцінка фіту перед генерацією CV. Спроектовано з PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) для адаптації подачі під тип ролі. Мультифазний Claude API пайплайн з prompt caching, матриця Fit × Attraction, Flutter Desktop клієнт із RSS-відкриттям і human-in-the-loop.',
         'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
         'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
-        't.case': 'Продуктовий кейс', 't.decisions': 'Записи рішень', 't.multi': 'Мультиагентна система', 't.auto': 'Автоматизація',
-        't.classification': 'Класифікація', 't.summarization': 'Сумаризація', 't.dbrules': 'Правила на рівні БД',
+        't.decisions': 'Записи рішень',
+        't.dbrules': 'Правила на рівні БД',
         'facet.stack': 'Стек', 'facet.method': 'Метод',
         'link.view': 'GitHub →',
       },
@@ -552,8 +548,8 @@
         'c5.body': 'AI пайплайн, меняющий последовательность: оценка фита до генерации CV. Спроектировано с PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) для адаптации подачи под тип роли. Мультифазный Claude API пайплайн с prompt caching, матрица Fit × Attraction, Flutter Desktop клиент с RSS-обнаружением и human-in-the-loop.',
         'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
         'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
-        't.case': 'Продуктовый кейс', 't.decisions': 'Записи решений', 't.multi': 'Мультиагентная система', 't.auto': 'Автоматизация',
-        't.classification': 'Классификация', 't.summarization': 'Суммаризация', 't.dbrules': 'Правила на уровне БД',
+        't.decisions': 'Записи решений',
+        't.dbrules': 'Правила на уровне БД',
         'facet.stack': 'Стек', 'facet.method': 'Метод',
         'link.view': 'GitHub →',
       }

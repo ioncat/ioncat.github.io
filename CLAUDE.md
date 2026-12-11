@@ -13,7 +13,7 @@ Each card in `.cards` follows this layout, in this order:
 
 ```html
 <div class="card">
-  <span class="badge" data-i18n="...">Task type</span>
+  <span class="badge badge-web">Product form · What is inside</span>
   <div class="card-title">Project Name</div>
   <div class="card-problem" data-i18n="...">Problem sentence</div>
   <div class="card-body" data-i18n="...">What was built, in prose</div>
@@ -39,8 +39,8 @@ Each card in `.cards` follows this layout, in this order:
 </div>
 ```
 
-- **Badge** — one task type per card (Classification, Summarization, Product case, Automation...). Purpose: a visitor scanning the page top-to-bottom sees at a glance what kind of problem each project solves, and can spot projects that solve the *same kind* of problem (e.g. both summarizer projects carry the same badge). **The badge names the architecture, not the product.** A project's own name can say "Agent" and still not be agentic — check for an actual autonomous decision loop / tool-calling control flow before using an "agent" badge. A deterministic pipeline where code owns control flow and the LLM is just called as a pure function (check for an explicit ADR/doc saying so, e.g. "code runs the model, not the model the code") is Automation, not an agent, no matter what the repo is called.
-- **Badge color-coding** — each task-type category has its own accent color (added 2026-08-27 so same-type badges visually group when scanning, not all one indistinguishable violet). Current categories and their modifier class: `badge-case` (violet, the original/default `--badge-*` tokens), `badge-summarization` (teal), `badge-classification` (amber), `badge-automation` (blue), `badge-multi` (rose, "Multi-agent", added 2026-12-09 for TeamKit: a team of separate Claude Code agent sessions that call tools and hand work to each other). Each is a full token triplet (`--badge-{name}-bg/-text/-dot`) defined in all four theme blocks (`:root`, dark media query, `[data-theme="dark"]`, `[data-theme="light"]`) — same pattern as `--stack-*`/`--tag-*`. **Adding a genuinely new badge category** (not reusing Classification/Summarization/Product case/Automation): pick a hue distinct from the existing four, derive light+dark values the same way (light: soft tint background, saturated text; dark: desaturated dark background, brighter text/dot — copy the pattern from an existing category rather than inventing a new derivation), add the triplet to all four theme blocks, add a `.badge-{name}` + `.badge-{name}::before` CSS rule, and apply both `badge` and `badge-{name}` classes on the span. Don't add a fifth+ category lightly — check first whether the project actually fits one of the four existing ones.
+- **Badge** — two parts in one order on every card: **what the product is, then what is inside** (`Web app · Local AI`). The first part is the product form (Web app, Desktop app, Browser extension, Claude Code plugin); the second is how it works or what kind of work it was (Local AI, AI pipeline, Multi-agent, Product case). Owner's decision, 2026-12-11: the old badges mixed different questions (Summarization is a task, Automation an architecture, Product case a kind of work), so two different products looked like one class. **What the AI does (summarization, classification) is a method and goes to the Method chips, never to the badge.** A project's own name can say "Agent" and still not be agentic: use "Multi-agent" or "agent" only when there is a real autonomous decision loop; a pipeline where code owns the control flow and calls the model as a function is "AI pipeline". "Local AI" means local by default (Ollama), even where the user may pick a cloud-backed model.
+- **Badge color-coding** — the colour follows the first part, the product form: `badge-web` (violet, the default `--badge-*` tokens), `badge-desktop` (blue, `--badge-desk-*`), `badge-extension` (teal, `--badge-ext-*`), `badge-plugin` (rose, `--badge-plug-*`). Each is a token triplet (`-bg/-text/-dot`) defined in all four theme blocks (`:root`, dark media query, `[data-theme="dark"]`, `[data-theme="light"]`). Badge texts are plain English with no `data-i18n`. A new product form gets a new hue: copy the pattern of an existing triplet into all four blocks and add the `.badge-{name}` and `.badge-{name}::before` rules. Check first that the project doesn't fit one of the existing forms.
 - **Stack / Method chip count** — no fixed cap. Current practice after the first few cards: ~6 Stack + ~6 Method, following the two-pass process in the next section (exhaustive list, then rank and cut with the user). Let actual findings drive the count rather than forcing a number.
 - **A real, currently-used dependency can still be wrong for Stack if it's being sunset.** Before adding a dependency to Stack, check whether the repo itself says it's being removed/replaced (a "Phase D removes X", a changelog entry, a README migration note). Shipped-but-scheduled-for-removal is not the same as shipped — same instinct as excluding roadmap items, just the opposite direction in time. Don't just check "does it exist and get imported" — check "does the project's own docs say this is going away."
 
@@ -65,7 +65,7 @@ Each card in `.cards` follows this layout, in this order:
 
 Three languages exist in the `i18n` object in the `<script>` block: `en` (default, live), `ua`, `ru` (defined, currently unreachable via UI).
 
-- **Structural/plain labels** (facet labels, generic category words like "Product case", "Classification", "Automation", "Decision records") — translate via a `t.*` or `facet.*` key, added to all three language blocks.
+- **Structural/plain labels** (facet labels, generic words like "Decision records") — translate via a `t.*` or `facet.*` key, added to all three language blocks.
 - **Technical jargon and stack names** (framework/library names, method names like "Prompt engineering", "LLM evaluation", "ETL pipeline", "MVP") — hardcode in English, same string in the HTML regardless of active language, **no `data-i18n` attribute**. This matches existing precedent in the file (`Claude API`, `Full-stack`, `Local LLM`, `MVP` are already English-only across all three languages).
 - A new key still needs a placeholder in all three blocks (a missing key silently falls back to showing the key name) — just don't feel obligated to hand-translate `ua`/`ru` prose precisely while localization is dormant.
 - Periodically check for orphaned keys (defined in the dict, no matching `data-i18n` in the HTML) — they accumulate whenever a chip/tag is removed or reworded. Delete them; don't leave dead translation entries around "just in case."
@@ -76,4 +76,4 @@ Card facets use dedicated CSS variables (`--stack-bg/text/border`, `--badge-bg/t
 
 ---
 
-**Last updated:** 2026-08-27
+**Last updated:** 2026-12-11
