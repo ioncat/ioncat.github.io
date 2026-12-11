@@ -71,6 +71,8 @@ Owner's decision, 2026-12-11: the cards show a strictly product approach. A card
 
 The order of the parts may change when the story reads better.
 
+**Order of the cards** (owner, 2026-12-11): first what says most about the author as a product person, never by date. Products (AI Career Agent, Dental Scheduling MVP), then the method that grew out of them (TeamKit), then the tools that save attention (YT Summarizer, AI Onpage Summarizer), and the experiment last (Web Page Classifier). A new project takes its place by this rule.
+
 **When the case answers a question rather than sells a product** (Dental Scheduling MVP: can a product be built without programmers; Web Page Classifier: can AI bring order to thousands of links), the Problem line is that question, and the description gives the answer: the finding, the decision, the result, and the next stage named as a stage, not as a ready feature. An experiment is called an experiment, in the text and on the badge. The user's problem stays in it as the starting point. The Dental card links to the TeamKit card (`#teamkit`), the method it grew into.
 
 **Checks before a text is shown to the owner:**
