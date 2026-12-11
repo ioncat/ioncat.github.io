@@ -16,7 +16,7 @@ Each card in `.cards` follows this layout, in this order:
   <span class="badge badge-web">Product form · What is inside</span>
   <div class="card-title">Project Name</div>
   <div class="card-problem" data-i18n="...">Problem sentence</div>
-  <div class="card-body" data-i18n="...">What was built, in prose</div>
+  <div class="card-body" data-i18n="...">Value, discovery, decision, proof</div>
   <div class="facets">
     <div class="facet">
       <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -43,6 +43,38 @@ Each card in `.cards` follows this layout, in this order:
 - **Badge color-coding** — the colour follows the first part, the product form: `badge-web` (violet, the default `--badge-*` tokens), `badge-desktop` (blue, `--badge-desk-*`), `badge-extension` (teal, `--badge-ext-*`), `badge-plugin` (rose, `--badge-plug-*`). Each is a token triplet (`-bg/-text/-dot`) defined in all four theme blocks (`:root`, dark media query, `[data-theme="dark"]`, `[data-theme="light"]`). Badge texts are plain English with no `data-i18n`. A new product form gets a new hue: copy the pattern of an existing triplet into all four blocks and add the `.badge-{name}` and `.badge-{name}::before` rules. Check first that the project doesn't fit one of the existing forms.
 - **Stack / Method chip count** — no fixed cap. Current practice after the first few cards: ~6 Stack + ~6 Method, following the two-pass process in the next section (exhaustive list, then rank and cut with the user). Let actual findings drive the count rather than forcing a number.
 - **A real, currently-used dependency can still be wrong for Stack if it's being sunset.** Before adding a dependency to Stack, check whether the repo itself says it's being removed/replaced (a "Phase D removes X", a changelog entry, a README migration note). Shipped-but-scheduled-for-removal is not the same as shipped — same instinct as excluding roadmap items, just the opposite direction in time. Don't just check "does it exist and get imported" — check "does the project's own docs say this is going away."
+
+## Card texts: the bridge between Discovery and Delivery
+
+Owner's decision, 2026-12-11: the cards show a strictly product approach. A card tells whose problem it is, what was learned, what was decided because of it, and what shipped. How it is built stays in Stack and Method.
+
+| Block | Question it answers | What doesn't belong there |
+|---|---|---|
+| Badge | What is the product, and what is inside? | The method |
+| Title | What is it called? | An explanation |
+| Problem (`card-problem`) | Who has the problem and what does it cost them? One or two short sentences | Technology, the solution |
+| Description (`card-body`) | What does the person get, and why is it made this way? | Library and model names, roadmap, commands |
+| Stack | What is it made with? | Anything that is being removed |
+| Method | Which approaches were used? | Narrow technical tricks |
+| Links | Where can I see it? | Addresses that don't open |
+
+**The description has four parts, one sentence each where possible, about 60 words in total:**
+
+1. **Value:** what the person can do now that they couldn't before, or could only do slowly.
+2. **Discovery:** what was learned (from users, from own use, from a test that failed).
+3. **Decision:** what was built, limited or left out because of it. Parts 2 and 3 are the bridge: one must follow from the other.
+4. **Proof:** a number, real use, or the honest stage ("ready for its first pilot clinics"). No proof yet: leave the part out, never invent one.
+
+The order of the parts may change when the story reads better.
+
+**Checks before a text is shown to the owner:**
+
+- Take every technical word out: is it still clear why a person needs this?
+- Is there a "because of this, we did that" pair? A list of features is not a description.
+- Every fact is traceable to the project's own documents, read in this session.
+- Plain B2 English, active voice, no advertising tone, no long dashes.
+
+A new or changed text goes to the owner as a "now / proposed" pair first. It goes to the page only after a yes.
 
 ## MANDATORY: Adding a new project card or updating an existing one
 
