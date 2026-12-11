@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Career Agent — Product Brief</title>
+  <title>Career Agent: Product Brief</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -242,6 +240,29 @@
     .grp-panel > h2:first-child { margin-top: 0.5rem; }
 
 
+    /* ── System flow map ── */
+    .smap { --haiku: #8fdcae; --opus: #f19a94; --you: #f2cd6c; --one: #3f74d6; --per: #cf4a4a; --ln: #7d8c9a; width: min(1180px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); overflow-x: auto; }
+    [data-theme="dark"] .smap { --haiku: #7fd6a2; --opus: #ef8f89; --you: #edc65f; --one: #7fa9ee; --per: #d96a6a; --ln: #8797a6; }
+    .smap svg { display: block; width: 100%; min-width: 980px; height: auto; font-family: inherit; }
+    .smap text { text-anchor: middle; fill: var(--text); } .smap .t { font-size: 13px; font-weight: 650; } .smap .s { font-size: 11px; fill: var(--muted); } .smap .pr { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+    .smap .bx { fill: var(--surface); stroke: var(--border); stroke-width: 1.3; } .smap .bx.hot { stroke: var(--opus); stroke-width: 2; } .smap .bx.data { stroke: var(--one); }
+    .smap .b { stroke: none; } .smap .bt { font-size: 9.5px; font-weight: 750; letter-spacing: .04em; fill: #14201a; } .smap .b.code { fill: none; stroke: var(--muted); } .smap .codet { fill: var(--text); }
+    .smap .b.haiku { fill: var(--haiku); } .smap .b.opus { fill: var(--opus); } .smap .b.you { fill: var(--you); }
+    .smap .sys { fill: none; stroke: var(--ln); stroke-dasharray: 5 4; } .smap .fr { stroke-width: 1.5; } .smap .fr.one { stroke: var(--one); fill: color-mix(in srgb, var(--one) 7%, transparent); } .smap .fr.per { stroke: var(--per); fill: color-mix(in srgb, var(--per) 8%, transparent); }
+    .smap .fl { text-anchor: start; font-size: 13px; font-weight: 650; } .smap .fr2 { text-anchor: end; font-size: 12px; fill: var(--muted); }
+    .smap .ar { fill: none; stroke: var(--ln); stroke-width: 1.4; } .smap .ar.man { stroke: var(--one); stroke-dasharray: 5 4; } .smap .hd { fill: var(--ln); } .smap .hm { fill: var(--one); } .smap .pp { fill: none; stroke: var(--text); stroke-width: 1.6; }
+    .smap .b.mcp { fill: var(--accent); } .smap .mcpt { fill: #fff; } .smap .bx.in { fill: var(--bg); }
+    .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1rem 0 0; padding: 0; font-size: 0.85rem; color: var(--muted); }
+    .key li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+    .key i { width: 16px; height: 16px; border-radius: 4px; border: 1px solid transparent; flex: none; }
+    .key .chip { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; padding: 0.15em 0.7em; border-radius: 999px; border: 1px solid transparent; color: #14201a; }
+    .key .dash { width: 26px; height: 0; border: 0; border-top: 2px dashed; border-radius: 0; }
+    .smap-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.7rem 1.5rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 0.9rem 1.1rem; }
+    .smap-legend li { align-items: flex-start; } .smap-legend .chip, .smap-legend .dash { flex: none; width: 62px; text-align: center; margin-top: 0.1rem; } .smap-legend .dash { margin-top: 0.65rem; }
+    .smap-price { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; margin: 0 0 1.25rem; font-size: 0.88rem; color: var(--muted); }
+    .smap-price b { color: var(--text); }
+    .md-body ul.key, ul.key { margin-left: 0; padding-left: 0; } .md-body ul.smap-legend, ul.smap-legend { padding: 0.9rem 1.1rem; }
+
     /* ── Screens carousel ── */
     .shots { margin: 1.5rem 0 1rem; }
     .shots-frame { position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
@@ -261,25 +282,349 @@
       .md-body table { font-size: 0.8rem; }
       .md-body th, .md-body td { padding: 0.4rem 0.5rem; }
     }
+  
+    /* ── One-page brief ── */
+    .md-body .sub { font-size: 1.1rem; color: var(--muted); margin: 0.25rem 0 0.5rem; max-width: 40rem; }
+    .md-body h2 { border-bottom: none; font-size: 1.4rem; margin-top: 4rem; margin-bottom: 0.5rem; padding: 0; text-wrap: balance; }
+    .kicker { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+    .why { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 2rem; align-items: center; margin-top: 1rem; }
+    .drop { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; text-align: center; }
+    .drop .big { font-size: 2.3rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; } .drop .big span { color: var(--muted); } .drop .big b { color: var(--accent); }
+    .drop p { font-size: 0.85rem; color: var(--muted); margin: 0.4rem 0 0; line-height: 1.45; }
+    .wide { width: min(1180px, calc(100vw - 48px)); margin-left: 50%; transform: translateX(-50%); }
+    .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 1.25rem; }
+    .screens figure { margin: 0; } .screens button { display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); cursor: zoom-in; }
+    .screens button:hover, .screens button:focus-visible { border-color: var(--accent); }
+    .md-body .screens img { margin: 0; max-width: none; } .screens figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.45; } .screens figcaption b { color: var(--text); }
+    dialog.zoom { margin: auto; padding: 0; border: 0; background: none; max-width: 96vw; max-height: 94vh; } dialog.zoom::backdrop { background: rgb(10 12 18 / 0.8); }
+    dialog.zoom img { display: block; max-width: 96vw; max-height: 94vh; border-radius: 10px; cursor: zoom-out; }
+    .mcp { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; margin-top: 1.75rem; }
+    .mcp h3 { margin-top: 0; } .mcp p { font-size: 0.92rem; margin: 0; }
+    .chat { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; line-height: 1.45; } .chat div { padding: 0.5rem 0.85rem; border-radius: 12px; max-width: 88%; }
+    .chat .me { align-self: flex-end; background: var(--accent); color: #fff; } .chat .cl { align-self: flex-start; background: var(--tag-bg); color: var(--text); }
+    details.inside { margin-top: 1.75rem; } details.inside > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid var(--accent); border-radius: 12px; padding: 0.95rem 1.2rem; background: var(--surface); }
+    details.inside > summary::-webkit-details-marker { display: none; } details.inside > summary b { color: var(--accent); } details.inside > summary span { display: block; font-size: 0.88rem; color: var(--muted); }
+    details.inside > summary i { font-style: normal; font-size: 1.3rem; color: var(--accent); transition: transform var(--transition); } details.inside[open] > summary i { transform: rotate(180deg); } details.inside[open] > summary { margin-bottom: 1.25rem; }
+    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 1.25rem; } .three div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; } .three h3 { margin-top: 0; } .three p { font-size: 0.92rem; margin: 0; }
+    .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 1.25rem; } .nums div { border-top: 3px solid var(--accent); padding-top: 0.7rem; } .nums b { display: block; font-size: 1.8rem; line-height: 1.2; font-variant-numeric: tabular-nums; } .nums span { font-size: 0.87rem; color: var(--muted); line-height: 1.4; display: block; }
+    .md-body .fine { font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+    a.next { border-color: var(--accent) !important; } a.next:hover .inside-btn { filter: brightness(1.1); } @media (max-width: 760px) { a.next { flex-direction: column; align-items: flex-start !important; } }
+    a.next { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 3.5rem; border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; background: var(--surface); color: var(--text); } a.next:hover { border-color: var(--accent); text-decoration: none; } a.next span { display: block; font-size: 0.88rem; color: var(--muted); }
+    .md-body section + section::before { content: ""; display: block; width: 10%; min-width: 72px; height: 4px; border-radius: 2px; background: var(--accent); margin: 4.5rem auto 0; }
+    .md-body section + section h2 { margin-top: 3rem; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; padding-right: 3.5rem; } .topnav a { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9rem; font-weight: 600; } .topnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; } .topnav a.here { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; margin: 1.5rem 0; } .md-body .pair p { margin: 0; } .md-body .pair strong { font-size: 1.1rem; display: block; margin-bottom: 0.3rem; }
+    .score { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; } .score > p { font-size: 0.8rem; color: var(--muted); text-align: center; }
+    .score > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.8rem; align-items: center; text-align: center; margin-top: 0.6rem; } .score b { display: block; font-size: 2.2rem; line-height: 1.15; } .score b small { font-size: 1rem; color: var(--muted); font-weight: 500; } .score .sys b { color: var(--accent); } .score em { display: block; font-style: normal; font-weight: 600; font-size: 0.82rem; color: var(--text); } .score span { font-size: 0.82rem; color: var(--muted); line-height: 1.4; display: block; }
+    .md-body .punch { font-size: 1.15rem; text-align: center; margin: 2rem 0 0; }
+    .steps { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 1.75rem; } .step { display: flex; flex-direction: column; gap: 1rem; } .step > div:first-child { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0.4rem 2rem; align-items: baseline; } .step .sum { grid-column: 2; margin-top: 0.3rem; } .step h3 { margin: 0 0 0.4rem; font-size: 1.15rem; } .step p { font-size: 0.95rem; margin: 0; } .step .ans { color: var(--muted); font-size: 0.88rem; margin-top: 0.6rem; }
+    .step button { display: block; width: 100%; padding: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fdf8ff; cursor: zoom-in; box-shadow: 0 6px 24px rgb(20 20 50 / 0.1); } .step button:hover, .step button:focus-visible { border-color: var(--accent); } .md-body .step img { margin: 0; max-width: none; } .md-body .step img.dark { display: none; } @media (prefers-color-scheme: dark) { .md-body .step img.dark { display: block; } .md-body .step img.light { display: none; } } [data-theme="dark"] .md-body .step img.dark { display: block; } [data-theme="dark"] .md-body .step img.light { display: none; } [data-theme="light"] .md-body .step img.dark { display: none; } [data-theme="light"] .md-body .step img.light { display: block; }
+    .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.82rem; font-weight: 600; } .sum span { border: 1px solid var(--accent); border-radius: 8px; padding: 0.25rem 0.6rem; } .sum span.r { background: var(--accent); color: #fff; }
+    .inside-btn { flex: none; background: var(--accent); color: #fff; border-radius: 999px; padding: 0.55rem 1.2rem; font-weight: 600; font-size: 0.9rem; white-space: nowrap; } details.inside > summary:hover .inside-btn { filter: brightness(1.1); } details.inside .c { display: none; } details.inside[open] .c { display: inline; } details.inside[open] .o { display: none; } details.inside > summary .inside-btn span { color: inherit; font-size: inherit; } details.inside:not([open]) > summary .inside-btn .c, details.inside[open] > summary .inside-btn .o { display: none; } details.inside:not([open]) > summary .inside-btn .o, details.inside[open] > summary .inside-btn .c { display: inline; }
+    .turns { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 14px; } .turn { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1.2fr); gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; } .turn p { margin: 0; font-size: 0.93rem; } .turn .was { color: var(--muted); } .turn b { display: block; color: var(--text); margin-bottom: 0.2rem; } .turn .now b { color: var(--accent); } .turn > span { color: var(--accent); font-size: 1.3rem; text-align: center; }
+    .anti.red { border: 2px solid var(--danger); background: color-mix(in srgb, var(--danger) 9%, var(--surface)); color: var(--text); padding: 1rem 1.2rem; font-size: 0.95rem; } .anti.red .badge { background: var(--danger); color: var(--bg); font-weight: 600; }
+    @media (max-width: 760px) {   .pair, .step > div:first-child, .turn { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .step .sum { grid-column: 1; } .turn > span { transform: rotate(90deg); } details.inside > summary { flex-direction: column; align-items: flex-start; }
+      .why, .mcp, .three, .screens { grid-template-columns: minmax(0, 1fr); } .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow { overflow-x: auto; } .flow svg { min-width: 640px; } .md-body h2 { margin-top: 3rem; } }
+  
+    /* evolution */
+    .evo, .evo-key { --drop: #b4600a; } [data-theme="dark"] .evo, [data-theme="dark"] .evo-key { --drop: #f0b45c; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme]) .evo, :root:not([data-theme]) .evo-key { --drop: #f0b45c; } }
+    .md-body .evo-key { font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; margin-top: 0.75rem; }
+    .evo-key .k, .evo-key .d { width: 13px; height: 13px; border-radius: 50%; background: var(--accent); } .evo-key .d { background: none; border: 2.5px solid var(--drop); } .evo-key .g { display: inline-flex; align-items: center; gap: 0.45rem; margin-right: 0.75rem; white-space: nowrap; } .evo-key .hint { margin-left: auto; }
+    .evo { width: min(1180px, calc(100vw - 48px)); margin: 1rem 0 0 50%; transform: translateX(-50%); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 16px 16px; }
+    .evo-map { position: relative; height: 452px; } .evo-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .evo-per span { position: absolute; top: 0; bottom: 0; padding: 10px 0 0 10px; font-size: 0.78rem; font-weight: 600; color: var(--muted); border-left: 1px dashed var(--border); } .evo-per span:first-child { border: 0; padding-left: 0; }
+    .evo-map em { position: absolute; font-style: normal; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); }
+    .md-body .evo ol { list-style: none; margin: 0; padding: 0; } .md-body .evo li { margin: 0; padding: 0; } .evo li::before, .evo li::marker { content: none; }
+    .evo button { font: inherit; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; }
+    .evo button i { display: block; box-sizing: border-box; border-radius: 50%; transition: transform 0.15s; } .evo button b { font-weight: 600; font-size: 0.82rem; line-height: 1.25; }
+    .evo button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .evo .keep i { width: 16px; height: 16px; background: var(--accent); } .evo .loop i { position: relative; width: 34px; height: 34px; border: 3px solid var(--drop); } .evo .loop i::after { content: ""; position: absolute; left: 8px; top: -7px; border: 5.5px solid transparent; border-right: 8px solid var(--drop); border-left: 0; }
+    .evo .on b { color: var(--accent); } .evo .loop.on b { color: var(--drop); } .evo .keep.on i { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 28%, transparent); } .evo .loop.on i { background: color-mix(in srgb, var(--drop) 30%, transparent); }
+    .evo-m { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.8rem; color: var(--muted); margin: 0; } .evo-m .st { font-weight: 600; color: var(--accent); } .loop .evo-m .st, .evo-panel.loop .evo-m .st { color: var(--drop); }
+    .md-body .evo h3 { margin: 0.2rem 0 0.6rem; font-size: 1.1rem; } .evo dl { margin: 0; display: grid; grid-template-columns: 1fr 1.5fr 1.3fr; gap: 0.75rem 1.75rem; } .evo dt { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 0.15rem; } .evo dd { margin: 0; font-size: 0.93rem; line-height: 1.5; }
+    .evo-panel { border-top: 1px solid var(--border); padding-top: 14px; min-height: 160px; }
+    @media (min-width: 901px) {
+      .evo li { position: absolute; left: var(--x); top: var(--y); width: 0; } .evo li .evo-d { display: none; }
+      .evo button { position: absolute; width: 100px; left: -50px; top: -8px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; } .evo .loop button { top: -34px; gap: 5px; }
+      .evo .up button { flex-direction: column-reverse; top: auto; bottom: -8px; }
+    }
+    @media (max-width: 900px) {
+      .evo { width: auto; margin: 1rem 0 0; transform: none; padding: 14px 14px 6px; } .evo-per, .evo-map em, .evo-map svg, .evo-panel { display: none; } .evo-map { height: auto; } .evo-key .hint { margin-left: 0; width: 100%; }
+      .evo ol { position: relative; } .evo ol::before { content: ""; position: absolute; left: 16px; top: 18px; bottom: 22px; width: 2px; background: var(--border); }
+      .evo button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; text-align: left; } .evo button b { font-size: 0.95rem; }
+      .evo .keep i { margin: 0 9px; } .evo .loop i { background: var(--surface); } .evo button::after { content: "+"; margin-left: auto; color: var(--muted); font-size: 1.1rem; } .evo .open button::after { content: "\2212"; }
+      .evo li .evo-d { display: none; padding: 0 0 14px 46px; } .evo li.open .evo-d { display: block; } .evo li h3 { display: none; } .evo dl { grid-template-columns: 1fr; margin-top: 0.5rem; }
+    }
   </style>
 </head>
 <body>
 
   <div class="controls">
-    <div class="lang-switcher" role="group" aria-label="Language">
-      <button class="lang-btn active" data-lang="en">EN</button>
-    </div>
     <button class="theme-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">☀</button>
   </div>
 
   <div class="page">
 
-    <a href="index.html" class="back">← Portfolio</a>
-    <a href="career-agent-slides.html" class="back" style="margin-left:1.5rem;">Short version: presentation →</a>
+    <nav class="topnav" aria-label="Career Agent pages"><a href="index.html">← Portfolio</a><a href="career-agent.html" class="here" aria-current="page">Product brief</a><a href="career-agent-discovery.html">Discovery</a><a href="career-agent-slides.html">Presentation</a></nav>
 
-    <div id="content" class="md-body">
-      <p class="state">Loading…</p>
+    <main class="md-body">
+      <h1>Career Agent</h1>
+      <p class="sub">An AI job counselor for product people. It shows whether a vacancy is worth your time, then builds the CV from your real experience.</p>
+
+      <section>
+      <h2><span class="kicker">Why</span>A CV takes an hour. Whether it was worth it, you learn later.</h2>
+      <p>A Product Manager spends 30–90 minutes tailoring one CV before knowing if there is a realistic chance.</p>
+      <div class="pair">
+        <p><strong>Fit is judged by first impression</strong>The requirement that rules you out is often a single line deep in the text. It is easy to miss when the role looks great.</p>
+        <div class="score"><p>One real vacancy, how well do I fit?</p><div><div><em>My first impression</em><b>10<small>/10</small></b><span>"Great, I'm applying!"</span></div><div aria-hidden="true">→</div><div class="sys"><em>After the analysis</em><b>4<small>/10</small></b><span>One hidden requirement rules me out</span></div></div></div>
+      </div>
+      <p class="punch">Most AI tools write the document faster. Career Agent first answers: <strong>should you apply at all?</strong></p>
+      </section>
+
+      <section>
+      <h2><span class="kicker">The app</span>Three screens, three questions</h2>
+      <div class="steps">
+        <div class="step"><div><h3>Is it worth analysing?</h3><p>A quick yes or no. The role sounds right, but the text asks to live in New York and travel to Barcelona. The findings show it first, each with its quote.</p></div><button type="button" aria-label="Enlarge: Inbox"><img class="light" src="asset/screens/crop-inbox-light.png" data-full="asset/screens/real-inbox-light.png" alt="Inbox: the findings of a vacancy, and the line about New York highlighted in its text"><img class="dark" src="asset/screens/crop-inbox-dark.png" data-full="asset/screens/real-inbox-dark.png" alt="Inbox: the findings of a vacancy, and the line about New York highlighted in its text"></button></div>
+        <div class="step"><div><h3>Is it worth applying?</h3><p>Fit, barriers and a plain recommendation. The radar shows the archetype of the role: what kind of product manager they really want.</p></div><button type="button" aria-label="Enlarge: Analysis"><img class="light" src="asset/screens/crop-analysis-light.png" data-full="asset/screens/real-analysis-light.png" alt="Analysis: role balance radar and the recommendation"><img class="dark" src="asset/screens/crop-analysis-dark.png" data-full="asset/screens/real-analysis-dark.png" alt="Analysis: role balance radar and the recommendation"></button></div>
+        <div class="step"><div><h3>What do I show them?</h3><p>The CV is assembled for this vacancy: each pain of the employer is answered with a fact from the profile.</p><div class="sum"><span>Employer's pains</span>+<span>Profile facts</span>=<span class="r">CV</span></div></div><button type="button" aria-label="Enlarge: CV"><img class="light" src="asset/screens/crop-cv-light.png" data-full="asset/screens/real-cv-light.png" alt="The assembled CV"><img class="dark" src="asset/screens/crop-cv-dark.png" data-full="asset/screens/real-cv-dark.png" alt="The assembled CV"></button></div>
+      </div>
+      </section>
+
+      <section>
+      <h2><span class="kicker">The chat</span>Or just talk to it</h2>
+      <p>The second way to work, with no app open. Claude gets 32 tools over the same engine through MCP. Screens are better for scanning, a conversation is better for editing. The user picks.</p>
+      <div class="mcp" style="grid-template-columns:minmax(0,1fr)">
+        <div class="chat"><div class="me">What's new in the Inbox?</div><div class="cl">Three vacancies. One has a blocker: the office is in another country.</div><div class="me">Make the CV for the second one, with a shorter summary.</div><div class="cl">Done. The CV is saved and the PDF is ready.</div></div>
+      </div>
+      </section>
+
+      <section class="users">
+      <h2 style="display:block"><span class="kicker">How it works</span>Two decisions come before any document</h2>
+      <div class="flow">
+      <svg viewBox="0 0 880 400" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">User flow from Inbox to Applied</title>
+        <desc id="flow-desc">Vacancy in the Inbox with blockers checked; the user decides whether it is worth analysing; analysis and fit; the user decides whether to apply; CV assembly; edits by block until the CV is final; cover letter; PDF; applied. Both decisions can end in a decline.</desc>
+        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+        <g class="cg"><rect x="15" y="42" width="140" height="56" rx="8"/><text class="th" x="85" y="62" text-anchor="middle" dominant-baseline="central">Vacancy in Inbox</text><text class="ts" x="85" y="81" text-anchor="middle" dominant-baseline="central">blockers checked</text></g>
+        <g class="ca"><polygon points="262,22 334,70 262,118 190,70"/><text class="th" x="262" y="62" text-anchor="middle" dominant-baseline="central">Worth</text><text class="th" x="262" y="79" text-anchor="middle" dominant-baseline="central">analysing?</text></g>
+        <g class="cp"><rect x="369" y="42" width="140" height="56" rx="8"/><text class="th" x="439" y="62" text-anchor="middle" dominant-baseline="central">Analysis</text><text class="ts" x="439" y="81" text-anchor="middle" dominant-baseline="central">and fit</text></g>
+        <g class="ca"><polygon points="616,22 688,70 616,118 544,70"/><text class="th" x="616" y="70" text-anchor="middle" dominant-baseline="central">Apply?</text></g>
+        <g class="cp"><rect x="723" y="42" width="140" height="56" rx="8"/><text class="th" x="793" y="62" text-anchor="middle" dominant-baseline="central">CV assembly</text><text class="ts" x="793" y="81" text-anchor="middle" dominant-baseline="central">from the profile</text></g>
+        <g class="cg"><rect x="369" y="152" width="140" height="56" rx="8"/><text class="th" x="439" y="180" text-anchor="middle" dominant-baseline="central">Decline</text></g>
+        <g class="ca"><rect x="723" y="262" width="140" height="56" rx="8"/><text class="th" x="793" y="290" text-anchor="middle" dominant-baseline="central">Edits by block</text></g>
+        <g class="ca"><polygon points="616,242 688,290 616,338 544,290"/><text class="th" x="616" y="290" text-anchor="middle" dominant-baseline="central">Final?</text></g>
+        <g class="cp"><rect x="369" y="262" width="140" height="56" rx="8"/><text class="th" x="439" y="290" text-anchor="middle" dominant-baseline="central">Cover letter</text></g>
+        <g class="cp"><rect x="192" y="262" width="140" height="56" rx="8"/><text class="th" x="262" y="290" text-anchor="middle" dominant-baseline="central">PDF</text></g>
+        <g class="cg"><rect x="15" y="262" width="140" height="56" rx="8"/><text class="th" x="85" y="282" text-anchor="middle" dominant-baseline="central">Applied</text><text class="ts" x="85" y="301" text-anchor="middle" dominant-baseline="central">the user sends it</text></g>
+        <path class="arr" d="M155 70 H187" marker-end="url(#arrow)"/>
+        <path class="arr" d="M334 70 H366" marker-end="url(#arrow)"/>
+        <path class="arr" d="M509 70 H541" marker-end="url(#arrow)"/>
+        <path class="arr" d="M688 70 H720" marker-end="url(#arrow)"/>
+        <text class="ts" x="346" y="60" text-anchor="middle">yes</text>
+        <text class="ts" x="702" y="60" text-anchor="middle">yes</text>
+        <path class="arr" d="M262 118 V180 H366" marker-end="url(#arrow)"/>
+        <path class="arr" d="M616 118 V180 H512" marker-end="url(#arrow)"/>
+        <text class="ts" x="272" y="148" text-anchor="start">no</text>
+        <text class="ts" x="606" y="148" text-anchor="end">no</text>
+        <path class="arr" d="M793 98 V259" marker-end="url(#arrow)"/>
+        <path class="arr" d="M723 290 H691" marker-end="url(#arrow)"/>
+        <path class="arr" d="M544 290 H512" marker-end="url(#arrow)"/>
+        <path class="arr" d="M369 290 H335" marker-end="url(#arrow)"/>
+        <path class="arr" d="M192 290 H158" marker-end="url(#arrow)"/>
+        <text class="ts" x="528" y="280" text-anchor="middle">yes</text>
+        <path class="arr" d="M616 338 V372 H793 V321" marker-end="url(#arrow)"/>
+        <text class="ts" x="704.5" y="388" text-anchor="middle">no, more edits</text>
+      </svg>
     </div>
+    <ul class="key"><li><i style="background:var(--a-fill);border-color:var(--a-stroke)"></i>The user decides or edits</li><li><i style="background:var(--p-fill);border-color:var(--p-stroke)"></i>The system does it</li><li><i style="background:var(--g-fill);border-color:var(--g-stroke)"></i>State of the vacancy</li></ul>
+      <details class="inside">
+        <summary><div><b>Look inside the engine</b><span>Which steps are code, which are a model, and what each one costs</span></div><div class="inside-btn"><span class="o">Show the engine</span><span class="c">Hide the engine</span></div></summary>
+        <div class="smap-price"><b>About the prices.</b> Each price is what one call to the <b>Anthropic API</b> cost on average from <b>30 November to 10 December 2026</b>, in US dollars; the cover letter price is a single call of 23 November. Two Claude models do the work: <b>Haiku 5.5</b>, small and cheap, and <b>Opus 5.5</b>, strong and more expensive. Prices change together with the models.</div>
+        <div class="smap"><svg class="m" viewBox="0 0 1230 548" role="img" aria-label="System flow: sources, shared processing of a vacancy, screening and analysis per user, preparation of an application">
+<defs><marker id="sma" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M0 0L8 4L0 8z"/></marker><marker id="smd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hm" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="sys" x="168" y="20" width="800" height="516" rx="10"/>
+<rect class="bx " x="16" y="44" width="134" height="42" rx="8"/>
+<text class="t" x="83.0" y="62.0">Djinni</text>
+<text class="s" x="83.0" y="76.0">RSS</text>
+<path class="ar" d="M150 65 L186 122"/>
+<rect class="bx " x="16" y="96" width="134" height="42" rx="8"/>
+<text class="t" x="83.0" y="114.0">DOU</text>
+<text class="s" x="83.0" y="128.0">RSS</text>
+<path class="ar" d="M150 117 L186 122"/>
+<rect class="bx " x="16" y="148" width="134" height="42" rx="8"/>
+<text class="t" x="83.0" y="166.0">Company sites</text>
+<text class="s" x="83.0" y="180.0">Ashby, Lever, others</text>
+<path class="ar" d="M150 169 L186 122"/>
+<rect class="bx " x="16" y="200" width="134" height="42" rx="8"/>
+<text class="t" x="83.0" y="218.0">Manual paste</text>
+<text class="s" x="83.0" y="232.0">LinkedIn, Work.ua</text>
+<path class="ar" d="M150 221 L186 122"/>
+<path class="ar" d="M186 122 H205" marker-end="url(#sma)"/>
+<rect class="fr one" x="192" y="44" width="618" height="132" rx="10"/><text class="fl" x="208" y="67">Once per vacancy</text><text class="fr2" x="794" y="67">427 vacancies in 30 days</text>
+<rect class="fr per" x="192" y="214" width="756" height="132" rx="10"/><text class="fl" x="284" y="237">× per user</text><text class="fr2" x="932" y="237">58 reached the analysis</text>
+<rect class="fr per" x="192" y="384" width="756" height="132" rx="10"/><text class="fl" x="284" y="407">× per application</text>
+<rect class="bx " x="208" y="82" width="130" height="80" rx="8"/>
+<text class="t" x="273.0" y="107.0">Collect and</text>
+<text class="t" x="273.0" y="122.0">clean the text</text>
+<rect class="b code" x="252.0" y="129.0" width="42" height="16" rx="8"/><text class="bt codet" x="273.0" y="140.5">CODE</text>
+<rect class="bx " x="360" y="82" width="130" height="80" rx="8"/>
+<text class="t" x="425.0" y="107.0">Duplicates</text>
+<text class="t" x="425.0" y="122.0">and reposts</text>
+<rect class="b code" x="404.0" y="129.0" width="42" height="16" rx="8"/><text class="bt codet" x="425.0" y="140.5">CODE</text>
+<rect class="bx " x="512" y="82" width="130" height="80" rx="8"/>
+<text class="t" x="577.0" y="107.0">Tags:</text>
+<text class="t" x="577.0" y="122.0">domain, role type</text>
+<rect class="b code" x="556.0" y="129.0" width="42" height="16" rx="8"/><text class="bt codet" x="577.0" y="140.5">CODE</text>
+<rect class="bx " x="664" y="82" width="130" height="80" rx="8"/>
+<text class="t" x="729.0" y="100.0">Requirements</text>
+<text class="t" x="729.0" y="115.0">line by line</text>
+<rect class="b haiku" x="704.0" y="122.0" width="50" height="16" rx="8"/><text class="bt haikut" x="729.0" y="133.5">HAIKU</text>
+<text class="pr" x="729.0" y="152.0">$0.002</text>
+<path class="ar" d="M338 122 H357" marker-end="url(#sma)"/>
+<path class="ar" d="M490 122 H509" marker-end="url(#sma)"/>
+<path class="ar" d="M642 122 H661" marker-end="url(#sma)"/>
+<rect class="bx " x="208" y="252" width="130" height="80" rx="8"/>
+<text class="t" x="273.0" y="277.0">Title</text>
+<text class="t" x="273.0" y="292.0">filter</text>
+<rect class="b code" x="252.0" y="299.0" width="42" height="16" rx="8"/><text class="bt codet" x="273.0" y="310.5">CODE</text>
+<rect class="bx " x="360" y="252" width="130" height="80" rx="8"/>
+<text class="t" x="425.0" y="270.0">Blocker</text>
+<text class="t" x="425.0" y="285.0">check</text>
+<rect class="b code" x="376.5" y="292.0" width="42" height="16" rx="8"/><text class="bt codet" x="397.5" y="303.5">CODE</text>
+<rect class="b haiku" x="423.5" y="292.0" width="50" height="16" rx="8"/><text class="bt haikut" x="448.5" y="303.5">HAIKU</text>
+<text class="pr" x="425.0" y="322.0">$0.002</text>
+<rect class="bx " x="512" y="252" width="104" height="80" rx="8"/>
+<text class="t" x="564.0" y="277.0">Decision:</text>
+<text class="t" x="564.0" y="292.0">analyse it?</text>
+<rect class="b you" x="542.0" y="299.0" width="44" height="16" rx="8"/><text class="bt yout" x="564.0" y="310.5">USER</text>
+<rect class="bx hot" x="638" y="252" width="130" height="80" rx="8"/>
+<text class="t" x="703.0" y="270.0">Vacancy</text>
+<text class="t" x="703.0" y="285.0">analysis</text>
+<rect class="b opus" x="680.0" y="292.0" width="46" height="16" rx="8"/><text class="bt opust" x="703.0" y="303.5">OPUS</text>
+<text class="pr" x="703.0" y="322.0">$0.20</text>
+<rect class="bx hot" x="790" y="252" width="130" height="80" rx="8"/>
+<text class="t" x="855.0" y="270.0">Match with</text>
+<text class="t" x="855.0" y="285.0">the profile</text>
+<rect class="b opus" x="832.0" y="292.0" width="46" height="16" rx="8"/><text class="bt opust" x="855.0" y="303.5">OPUS</text>
+<text class="pr" x="855.0" y="322.0">$0.34</text>
+<path class="ar" d="M338 292 H357" marker-end="url(#sma)"/>
+<path class="ar" d="M490 292 H509" marker-end="url(#sma)"/>
+<path class="ar" d="M616 292 H635" marker-end="url(#sma)"/>
+<path class="ar" d="M768 292 H787" marker-end="url(#sma)"/>
+<rect class="bx " x="208" y="422" width="130" height="80" rx="8"/>
+<text class="t" x="273.0" y="440.0">Map of the</text>
+<text class="t" x="273.0" y="455.0">employer's pains</text>
+<rect class="b opus" x="250.0" y="462.0" width="46" height="16" rx="8"/><text class="bt opust" x="273.0" y="473.5">OPUS</text>
+<text class="pr" x="273.0" y="492.0">$0.04</text>
+<rect class="bx " x="360" y="422" width="130" height="80" rx="8"/>
+<text class="t" x="425.0" y="440.0">CV assembly</text>
+<text class="t" x="425.0" y="455.0">from the profile</text>
+<rect class="b code" x="378.5" y="462.0" width="42" height="16" rx="8"/><text class="bt codet" x="399.5" y="473.5">CODE</text>
+<rect class="b opus" x="425.5" y="462.0" width="46" height="16" rx="8"/><text class="bt opust" x="448.5" y="473.5">OPUS</text>
+<text class="pr" x="425.0" y="492.0">$0.03</text>
+<rect class="bx " x="512" y="422" width="104" height="80" rx="8"/>
+<text class="t" x="564.0" y="447.0">Edits and</text>
+<text class="t" x="564.0" y="462.0">approval</text>
+<rect class="b you" x="542.0" y="469.0" width="44" height="16" rx="8"/><text class="bt yout" x="564.0" y="480.5">USER</text>
+<rect class="bx " x="638" y="422" width="130" height="80" rx="8"/>
+<text class="t" x="703.0" y="447.5">Cover letter</text>
+<rect class="b opus" x="680.0" y="454.5" width="46" height="16" rx="8"/><text class="bt opust" x="703.0" y="466.0">OPUS</text>
+<text class="pr" x="703.0" y="484.5">$0.22</text>
+<rect class="bx " x="790" y="422" width="130" height="80" rx="8"/>
+<text class="t" x="855.0" y="454.5">PDF</text>
+<rect class="b code" x="834.0" y="461.5" width="42" height="16" rx="8"/><text class="bt codet" x="855.0" y="473.0">CODE</text>
+<path class="ar" d="M338 462 H357" marker-end="url(#sma)"/>
+<path class="ar" d="M490 462 H509" marker-end="url(#sma)"/>
+<path class="ar" d="M616 462 H635" marker-end="url(#sma)"/>
+<path class="ar" d="M768 462 H787" marker-end="url(#sma)"/>
+<rect class="bx data" x="828" y="82" width="120" height="80" rx="8"/>
+<text class="t" x="888.0" y="111.5">Profile and</text>
+<text class="t" x="888.0" y="126.5">blockers</text>
+<text class="s" x="888.0" y="140.5">facts, CV lines</text>
+<path class="ar" d="M577 162 V201 H273 V249" marker-end="url(#sma)"/>
+<path class="ar man" d="M729 162 V189 H180 V462 H205" marker-end="url(#smd)"/>
+<path class="ar" d="M888 162 V211" marker-end="url(#sma)"/>
+<path class="ar" d="M855 332 V365 H273 V419" marker-end="url(#sma)"/>
+<rect class="bx " x="1000" y="82" width="124" height="80" rx="8"/>
+<text class="t" x="1062.0" y="111.5">Decisions</text>
+<text class="t" x="1062.0" y="126.5">and edits</text>
+<text class="s" x="1062.0" y="140.5">declines, edit count</text>
+<path class="ar man" d="M1000 122 H951" marker-end="url(#smd)"/>
+<text class="s" x="975" y="113">by hand</text>
+<rect class="bx data" x="1000" y="252" width="124" height="250" rx="8"/>
+<text class="t" x="1062" y="272">Two interfaces</text><text class="s" x="1062" y="286">one engine, one API</text>
+<rect class="bx in" x="1010" y="298" width="104" height="84" rx="7"/><text class="t" x="1062" y="330">Flutter app</text><text class="s" x="1062" y="346">scan and decide</text><text class="s" x="1062" y="360">on one screen</text>
+<rect class="bx in" x="1010" y="394" width="104" height="98" rx="7"/><text class="t" x="1062" y="418">Claude</text><rect class="b mcp" x="1042" y="425" width="40" height="16" rx="8"/><text class="bt mcpt" x="1062" y="436.5">MCP</text><text class="s" x="1062" y="457">32 tools: discuss</text><text class="s" x="1062" y="471">and edit in a chat</text>
+<path class="ar" d="M948 292 H997" marker-end="url(#sma)"/>
+<path class="ar" d="M948 462 H997" marker-end="url(#sma)"/>
+<path class="ar" d="M1062 252 V165" marker-end="url(#sma)"/>
+<path class="ar" d="M1127 377 H1163" marker-end="url(#sma)" marker-start="url(#sma)"/>
+<circle class="pp" cx="1192" cy="358" r="11"/><path class="pp" d="M1171 398 c0 -28 42 -28 42 0"/><text class="t" x="1192" y="420">User</text></svg></div>
+        <ul class="key smap-legend"><li><span class="chip" style="border-color:var(--muted);color:var(--text)">CODE</span>Ordinary code, no model, free</li><li><span class="chip" style="background:#8fdcae">HAIKU</span>Claude Haiku: small, cheap model</li><li><span class="chip" style="background:#f19a94">OPUS</span>Claude Opus: strong model, the main cost</li><li><span class="chip" style="background:#f2cd6c">USER</span>A person decides or edits</li><li><span class="chip" style="background:var(--accent);color:#fff">MCP</span>The same engine from a chat with Claude</li><li><i class="dash" style="color:#3f74d6"></i>Data that skips the steps between</li></ul>
+      </details>
+      </section>
+
+      <section>
+      <h2><span class="kicker">Product decisions</span>What I believed, and what changed my mind</h2>
+      <p>The product grew out of two small scripts. Here are 17 turns of its first seven months. Six of them are loops: an idea I tested and dropped.</p>
+      <p class="evo-key"><span class="g"><i class="k"></i>became part of the product</span><span class="g"><i class="d"></i>tested and dropped</span><span class="hint">Point at a step, or tap it, for the story.</span></p>
+      <div class="evo">
+        <div class="evo-map"><div class="evo-per" aria-hidden="true"><span style="left:0%;width:30%">May</span><span style="left:30%;width:23%">June to August</span><span style="left:53%;width:10%">October</span><span style="left:63%;width:26%">November</span><span style="left:89%;width:11%">December</span></div><div aria-hidden="true"><em style="top:38px;left:0%">Product</em><em style="top:202px;left:0%">AI and code</em><em style="top:324px;left:0%">Models and cost</em></div><svg aria-hidden="true"></svg>
+        <ol>
+          <li class="keep up" data-lane="p" style="--x:6%;--y:100px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Job monitor</b></button>
+            <div class="evo-d"><p class="evo-m"><span>14 May</span><span>Product</span><span class="st">Became part of the product</span></p><h3>Job monitor</h3><dl><div><dt>I believed</dt><dd>I am missing good vacancies.</dd></div><div><dt>What happened</dt><dd>A small script watched two job boards and sent new vacancies to Telegram. I stopped missing them, but each one still had to be read and judged by hand.</dd></div><div><dt>What changed</dt><dd>Collecting was solved. Deciding was not.</dd></div></dl></div></li>
+          <li class="keep" data-lane="p" style="--x:16%;--y:136px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>CV tool</b></button>
+            <div class="evo-d"><p class="evo-m"><span>26 May</span><span>Product</span><span class="st">Became part of the product</span></p><h3>CV tool</h3><dl><div><dt>I believed</dt><dd>The slow part is writing a CV for each vacancy.</dd></div><div><dt>What happened</dt><dd>A second project read the vacancy, compared it with my profile and prepared the CV and the letter.</dd></div><div><dt>What changed</dt><dd>The question &quot;should I apply at all?&quot; moved in front of &quot;write my CV&quot;.</dd></div></dl></div></li>
+          <li class="keep" data-lane="p" style="--x:26%;--y:122px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>One product</b></button>
+            <div class="evo-d"><p class="evo-m"><span>31 May</span><span>Product</span><span class="st">Became part of the product</span></p><h3>One product</h3><dl><div><dt>I believed</dt><dd>Two separate tools are enough.</dd></div><div><dt>What happened</dt><dd>They were two halves of one job: find a vacancy, then decide and apply. Each one showed what the other was missing.</dd></div><div><dt>What changed</dt><dd>Both projects became services of one product, focused on one job: the search of a product manager.</dd></div></dl></div></li>
+          <li class="keep" data-lane="c" style="--x:16%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Every run has a price</b></button>
+            <div class="evo-d"><p class="evo-m"><span>30 May</span><span>Models and cost</span><span class="st">Became part of the product</span></p><h3>Every run has a price</h3><dl><div><dt>I believed</dt><dd>AI calls are cheap enough to ignore.</dd></div><div><dt>What happened</dt><dd>I measured the first full runs: $0.34 for one vacancy, from the analysis to the letter.</dd></div><div><dt>What changed</dt><dd>The cost is recorded for every call and checked against the bill. It takes part in each choice of a model.</dd></div></dl></div></li>
+          <li class="loop" data-lane="a" style="--x:26%;--y:250px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>One agent does it all</b></button>
+            <div class="evo-d"><p class="evo-m"><span>May to June</span><span>AI and code</span><span class="st">Tried and dropped</span></p><h3>One agent does it all</h3><dl><div><dt>I believed</dt><dd>Give the model the goal and it will run the whole process.</dd></div><div><dt>What happened</dt><dd>It spent its turns on files, menus and arithmetic, where a model is slow and can be wrong.</dd></div><div><dt>What changed</dt><dd>The process was split into steps that need judgement and steps that do not.</dd></div></dl></div></li>
+          <li class="keep" data-lane="a" style="--x:38%;--y:250px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Code runs the process</b></button>
+            <div class="evo-d"><p class="evo-m"><span>15 June</span><span>AI and code</span><span class="st">Became part of the product</span></p><h3>Code runs the process</h3><dl><div><dt>I believed</dt><dd>The boundary between code and AI can stay loose.</dd></div><div><dt>What happened</dt><dd>Scores, rules and the order of steps have one right answer. Reading a vacancy and writing do not.</dd></div><div><dt>What changed</dt><dd>Code does everything that has one right answer. The model is called only to read, judge and write.</dd></div></dl></div></li>
+          <li class="loop" data-lane="p" style="--x:36%;--y:122px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Decide in Telegram</b></button>
+            <div class="evo-d"><p class="evo-m"><span>May to July</span><span>Product</span><span class="st">Tried and dropped</span></p><h3>Decide in Telegram</h3><dl><div><dt>I believed</dt><dd>A bot is always at hand, so decisions can be made there.</dd></div><div><dt>What happened</dt><dd>To decide, the user needs the findings, the fit and the text of the vacancy in one view. A chat message cannot hold that much.</dd></div><div><dt>What changed</dt><dd>Telegram was reduced to notifications.</dd></div></dl></div></li>
+          <li class="keep" data-lane="p" style="--x:47%;--y:122px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Desktop app</b></button>
+            <div class="evo-d"><p class="evo-m"><span>20 June</span><span>Product</span><span class="st">Became part of the product</span></p><h3>Desktop app</h3><dl><div><dt>I believed</dt><dd>A decision needs one view, not a thread of messages.</dd></div><div><dt>What happened</dt><dd>The list, the analysis and the original text now stand side by side.</dd></div><div><dt>What changed</dt><dd>The app became the main place of work, and the user only decides, adds context and edits.</dd></div></dl></div></li>
+          <li class="loop" data-lane="c" style="--x:37.5%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Local models</b></button>
+            <div class="evo-d"><p class="evo-m"><span>July</span><span>Models and cost</span><span class="st">Tried and dropped</span></p><h3>Local models</h3><dl><div><dt>I believed</dt><dd>Models on my own computer will make it free.</dd></div><div><dt>What happened</dt><dd>I tried eight models. The fastest one caught an obvious English requirement in about 4 tries out of 10, and larger models were limited by a 16 GB graphics card.</dd></div><div><dt>What changed</dt><dd>Local models stayed for experiments. The product moved to Claude.</dd></div></dl></div></li>
+          <li class="keep" data-lane="c" style="--x:48%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Claude Code CLI</b></button>
+            <div class="evo-d"><p class="evo-m"><span>July to November</span><span>Models and cost</span><span class="st">Became part of the product</span></p><h3>Claude Code CLI</h3><dl><div><dt>I believed</dt><dd>A strong model does not have to mean a bill for each call.</dd></div><div><dt>What happened</dt><dd>About 1,000 calls went through the command line tool of a subscription I already had.</dd></div><div><dt>What changed</dt><dd>Months of testing without a separate bill, and time to learn what each step needs from a model.</dd></div></dl></div></li>
+          <li class="keep" data-lane="p" style="--x:58%;--y:122px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Work from a chat</b></button>
+            <div class="evo-d"><p class="evo-m"><span>23 October</span><span>Product</span><span class="st">Became part of the product</span></p><h3>Work from a chat</h3><dl><div><dt>I believed</dt><dd>Sometimes asking is faster than clicking.</dd></div><div><dt>What happened</dt><dd>The same operations were opened to Claude through an MCP server.</dd></div><div><dt>What changed</dt><dd>The app and the chat work on the same data by the same rules.</dd></div></dl></div></li>
+          <li class="loop" data-lane="c" style="--x:68%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>A decision model</b></button>
+            <div class="evo-d"><p class="evo-m"><span>4 to 16 November</span><span>Models and cost</span><span class="st">Tried and dropped</span></p><h3>A decision model</h3><dl><div><dt>I believed</dt><dd>A small model that only answers yes or no can replace a language model in the check for blockers.</dd></div><div><dt>What happened</dt><dd>On 21 new vacancies that I had labelled blind, it found 7 of the 12 blockers. A small Claude model found 10.</dd></div><div><dt>What changed</dt><dd>The decision model was dropped. The small Claude model does this check.</dd></div></dl></div></li>
+          <li class="loop" data-lane="a" style="--x:67.5%;--y:250px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>More prompt rules</b></button>
+            <div class="evo-d"><p class="evo-m"><span>16 November</span><span>AI and code</span><span class="st">Tried and dropped</span></p><h3>More prompt rules</h3><dl><div><dt>I believed</dt><dd>Each mistake in a CV needs one more rule in the prompt.</dd></div><div><dt>What happened</dt><dd>157 of my edits were sorted by cause, and that gave four sets of rules. On four test CVs the number of edits did not go down.</dd></div><div><dt>What changed</dt><dd>The prompt was not the cause. The search moved to the profile.</dd></div></dl></div></li>
+          <li class="loop" data-lane="a" style="--x:77%;--y:250px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>AI checks its own CV</b></button>
+            <div class="evo-d"><p class="evo-m"><span>16 November</span><span>AI and code</span><span class="st">Tried and dropped</span></p><h3>AI checks its own CV</h3><dl><div><dt>I believed</dt><dd>A second pass of the model will improve the draft.</dd></div><div><dt>What happened</dt><dd>A blind comparison on four vacancies showed no gain at twice the cost.</dd></div><div><dt>What changed</dt><dd>The second pass was removed from the default process.</dd></div></dl></div></li>
+          <li class="keep" data-lane="c" style="--x:78%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Claude API</b></button>
+            <div class="evo-d"><p class="evo-m"><span>November</span><span>Models and cost</span><span class="st">Became part of the product</span></p><h3>Claude API</h3><dl><div><dt>I believed</dt><dd>One model should do all the steps.</dd></div><div><dt>What happened</dt><dd>Deep analysis gains from a strong model. A check for blockers does not need one.</dd></div><div><dt>What changed</dt><dd>Each step has its own model: Opus for the analysis, Haiku for quick checks.</dd></div></dl></div></li>
+          <li class="keep" data-lane="a" style="--x:86.3%;--y:250px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Assembled, not written</b></button>
+            <div class="evo-d"><p class="evo-m"><span>18 November</span><span>AI and code</span><span class="st">Became part of the product</span></p><h3>Assembled, not written</h3><dl><div><dt>I believed</dt><dd>A model can write the CV from the profile.</dd></div><div><dt>What happened</dt><dd>It rewrote good lines and added things that were not there.</dd></div><div><dt>What changed</dt><dd>Code builds the CV word for word from lines the user has approved. Edits per CV went from 10 to 4 (median).</dd></div></dl></div></li>
+          <li class="keep" data-lane="c" style="--x:94%;--y:372px"><button type="button" aria-pressed="false"><i aria-hidden="true"></i><b>Prompt cache</b></button>
+            <div class="evo-d"><p class="evo-m"><span>3 December</span><span>Models and cost</span><span class="st">Became part of the product</span></p><h3>Prompt cache</h3><dl><div><dt>I believed</dt><dd>Switching the cache on is enough to save money.</dd></div><div><dt>What happened</dt><dd>The bill showed that the cache was written far more often than it was read.</dd></div><div><dt>What changed</dt><dd>The request was reordered so that the steps share one block. The second step of the analysis now costs about 20% less.</dd></div></dl></div></li>
+        </ol></div>
+        <div class="evo-panel"></div>
+      </div>
+      </section>
+
+      <section>
+      <h2><span class="kicker">Results</span>Used in a real job search since June</h2>
+      <div class="nums">
+        <div><b>2,359</b><span>vacancies collected</span></div>
+        <div><b>352</b><span>analysed in depth</span></div>
+        <div><b>$0.54</b><span>to analyse one vacancy</span></div>
+        <div><b>10 → 4</b><span>edits per CV since it is assembled from approved lines (median)</span></div>
+      </div>
+      <p class="fine">December 2026. The price is the average Anthropic API cost with Claude Opus 5.5, 30 November to 10 December 2026.</p>
+      </section>
+
+      <a class="next" href="career-agent-discovery.html"><div><b>Discovery behind the product</b><span>Who it is for: three personas, one anti-persona and the journey map</span></div><div class="inside-btn">Explore the discovery →</div></a>
+      <dialog class="zoom" aria-label="Enlarged screen"><img src="data:," alt=""></dialog>
+    </main>
 
     <footer class="footer">
       <div class="footer-links">
@@ -292,472 +637,36 @@
 
   </div>
 
-<template id="users-tpl">
-<div class="users">
-  <div class="sol-tabs">
-    <button class="sol-tab active" data-tab="ppl">Personas</button>
-    <button class="sol-tab" data-tab="jm">Journey map</button>
-    <button class="sol-tab" data-tab="uf">User flow</button>
-  </div>
-  <div class="sol-panel active" data-panel="ppl">
-<p class="lead">The ICP is a Product Manager, Product Owner or Project Manager in an active job search. Three personas, and one anti-persona.</p>
-
-    <div class="pg">
-      <div class="pc">
-        <div><span class="badge">Core ICP</span><p class="pt">Experienced PdM on the international market</p><p class="ps">5–10 years, Middle/Senior, Ukraine, remote</p></div>
-        <div><p class="k">Goal</p><p class="v">Understand fit quickly and apply precisely, not blindly</p></div>
-        <div><p class="k">Context</p><p class="v">Almost all applications go abroad, English B2, several vacancies a day</p></div>
-        <div><p class="k">Pains</p><p class="v pain">Noise and reposted jobs. Blockers (English C1, region, domain) hidden in the text. A tailored CV per vacancy takes hours</p></div>
-        <div><p class="k">Needs from the product</p><p class="v">An honest fit and the blockers before time is spent. A CV and a cover letter built from the profile, without inventions</p></div>
-        <div><p class="k">Success</p><p class="v">Fewer edits before the final text, more interview invitations</p></div>
-      </div>
-
-      <div class="pc">
-        <div><span class="badge">Growing</span><p class="pt">Product Owner from outsourcing moving to a product company</p><p class="ps">3–6 years, strong delivery</p></div>
-        <div><p class="k">Goal</p><p class="v">Show discovery and metrics, not only delivery</p></div>
-        <div><p class="k">Context</p><p class="v">The CV describes sprints and backlog, little about customers and results</p></div>
-        <div><p class="k">Pains</p><p class="v pain">Does not know which words of the vacancy to reflect. Afraid of embellishing and inventing</p></div>
-        <div><p class="k">Needs from the product</p><p class="v">A hint of what is missing against the vacancy's keywords. A "facts from the profile only" rule</p></div>
-        <div><p class="k">Success</p><p class="v">The CV matches the language of the vacancy and stays honest</p></div>
-      </div>
-
-      <div class="pc">
-        <div><span class="badge">Transition</span><p class="pt">Project Manager moving into Product</p><p class="ps">5+ years of project experience</p></div>
-        <div><p class="k">Goal</p><p class="v">Translate the experience into product language</p></div>
-        <div><p class="k">Context</p><p class="v">The CV reads like managing tasks and deadlines</p></div>
-        <div><p class="k">Pains</p><p class="v pain">Bureaucratic wording and calques from English. Few results in metrics. Does not know which metrics an interview will ask about</p></div>
-        <div><p class="k">Needs from the product</p><p class="v">Rewording into practices and results. A reference of metrics for interview preparation</p></div>
-        <div><p class="k">Success</p><p class="v">Passes the screening for PdM and PO roles</p></div>
-      </div>
-    </div>
-    <div class="anti"><strong>Not our persona.</strong> Someone who wants a mass mailing of one and the same CV to everything: an honest fit and a precise adaptation get in the way.</div>
-
-
-  </div>
-  <div class="sol-panel" data-panel="jm">
-<p class="lead">Six stages from being stuck in the search to waiting for the interview. The mood curve is a hypothesis from the first user's path.</p>
-
-    <div class="scroll">
-      <div class="ujm" role="table" aria-label="User journey map of an active job seeker in six stages">
-        <div class="lab"></div>
-        <div class="stage">1. Stuck in the search</div>
-        <div class="stage">2. Looking for vacancies</div>
-        <div class="stage">3. Judging the fit</div>
-        <div class="stage">4. Preparing CV and cover</div>
-        <div class="stage">5. Applying</div>
-        <div class="stage">6. Waiting and interview</div>
-
-        <div class="lab">Actions</div>
-        <div>Scrolls job boards</div><div>Filters, saves</div><div>Reads the description</div><div>Adapts the CV</div><div>Sends the application</div><div>Waits, prepares</div>
-
-        <div class="lab">Thoughts</div>
-        <div>Hundreds of vacancies, which one fits?</div><div>Do not miss the fresh ones</div><div>Is it worth the time?</div><div>How to show the point?</div><div>Do not slip in the text</div><div>Why the silence?</div>
-
-        <div class="lab">Emotions</div>
-        <div class="emo"><svg width="100%" viewBox="0 0 600 64" role="img" aria-label="Emotion curve across the six stages"><title>Emotion curve</title><desc>Mood starts low, rises while preparing documents, dips while waiting.</desc><line x1="0" y1="32" x2="600" y2="32" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 4"/><polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="50,50 150,44 250,30 350,14 450,26 550,38"/><g fill="var(--accent)"><circle cx="50" cy="50" r="4"/><circle cx="150" cy="44" r="4"/><circle cx="250" cy="30" r="4"/><circle cx="350" cy="14" r="4"/><circle cx="450" cy="26" r="4"/><circle cx="550" cy="38" r="4"/></g></svg></div>
-
-        <div class="lab">Pains</div>
-        <div class="pain">Noise, little time</div><div class="pain">Duplicates, reposted jobs</div><div class="pain">Blockers hidden in the text</div><div class="pain">Slow, repetitive, calques</div><div class="pain">Versions: which file is final</div><div class="pain">No feedback</div>
-
-        <div class="lab">Touchpoints</div>
-        <div>Job boards, LinkedIn</div><div>RSS, push notifications</div><div>Vacancy card, analysis</div><div>Generation, block-by-block edits</div><div>Markdown and PDF</div><div>Interview preparation</div>
-
-        <div class="lab help">Where the product helps</div>
-        <div class="help last">The Inbox collects vacancies by itself</div><div class="help last">New ones apart, reposts marked</div><div class="help last">Fit, blockers, North Star</div><div class="help last">A draft built from the profile</div><div class="help last">Final text, PDF, Applied mark</div><div class="help last">Preparation, edit count</div>
-      </div>
-    </div>
-
-
-  </div>
-  <div class="sol-panel" data-panel="uf">
-<p class="lead">User flow: what the user does in the app, in one scenario. A vacancy arrives, gets analysed, and either ends declined or becomes an applied CV and cover letter.</p>
-
-    <div class="flow">
-      <svg viewBox="0 0 680 430" role="img" aria-labelledby="flow-title flow-desc">
-        <title id="flow-title">User flow from Inbox to Applied</title>
-        <desc id="flow-desc">Flowchart: vacancy in the Inbox, analysis and fit, decision to continue or decline, CV generation, block-by-block edits with a final check loop, cover letter, applied.</desc>
-        <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-        <g class="cg"><rect x="20" y="60" width="130" height="50" rx="8"/><text class="th" x="85" y="85" text-anchor="middle" dominant-baseline="central">Vacancy in Inbox</text></g>
-        <g class="cp"><rect x="185" y="60" width="130" height="50" rx="8"/><text class="th" x="250" y="85" text-anchor="middle" dominant-baseline="central">Analysis and fit</text></g>
-        <g class="ca"><polygon points="395,40 455,85 395,130 335,85"/><text class="th" x="395" y="85" text-anchor="middle" dominant-baseline="central">Fits?</text></g>
-        <g class="cp"><rect x="495" y="60" width="130" height="50" rx="8"/><text class="th" x="560" y="85" text-anchor="middle" dominant-baseline="central">CV generation</text></g>
-        <g class="cg"><rect x="335" y="170" width="120" height="44" rx="8"/><text class="th" x="395" y="192" text-anchor="middle" dominant-baseline="central">Decline</text></g>
-        <g class="cp"><rect x="495" y="270" width="130" height="50" rx="8"/><text class="th" x="560" y="295" text-anchor="middle" dominant-baseline="central">Edits by block</text></g>
-        <g class="ca"><polygon points="395,250 455,295 395,340 335,295"/><text class="th" x="395" y="295" text-anchor="middle" dominant-baseline="central">Final?</text></g>
-        <g class="cp"><rect x="170" y="270" width="130" height="50" rx="8"/><text class="th" x="235" y="295" text-anchor="middle" dominant-baseline="central">Cover letter</text></g>
-        <g class="cg"><rect x="20" y="270" width="130" height="50" rx="8"/><text class="th" x="85" y="295" text-anchor="middle" dominant-baseline="central">Applied</text></g>
-        <line x1="150" y1="85" x2="183" y2="85" class="arr" marker-end="url(#arrow)"/>
-        <line x1="315" y1="85" x2="333" y2="85" class="arr" marker-end="url(#arrow)"/>
-        <line x1="455" y1="85" x2="493" y2="85" class="arr" marker-end="url(#arrow)"/>
-        <text class="ts" x="474" y="76" text-anchor="middle">yes</text>
-        <line x1="395" y1="130" x2="395" y2="168" class="arr" marker-end="url(#arrow)"/>
-        <text class="ts" x="408" y="152">no</text>
-        <line x1="560" y1="110" x2="560" y2="268" class="arr" marker-end="url(#arrow)"/>
-        <line x1="495" y1="295" x2="457" y2="295" class="arr" marker-end="url(#arrow)"/>
-        <line x1="335" y1="295" x2="302" y2="295" class="arr" marker-end="url(#arrow)"/>
-        <text class="ts" x="318" y="286" text-anchor="middle">yes</text>
-        <line x1="170" y1="295" x2="152" y2="295" class="arr" marker-end="url(#arrow)"/>
-        <path d="M395 340 L395 375 L560 375 L560 322" class="arr" marker-end="url(#arrow)"/>
-        <text class="ts" x="478" y="396" text-anchor="middle">no, more edits</text>
-      </svg>
-      <p class="note">The journey map answers what the user feels and wants on the way to the goal (discovery); the user flow shows the concrete sequence of steps inside the product (delivery).</p>
-    </div>
-
-
-  </div>
-</div>
-</template>
-
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
-    // ── Theme ── (default: light)
-    const themeBtn = document.getElementById('themeToggle');
-    const initial = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', initial);
-    themeBtn.textContent = initial === 'dark' ? '☀' : '☾';
-    themeBtn.addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      themeBtn.textContent = next === 'dark' ? '☀' : '☾';
-    });
-
-    // ── Language + Markdown load ──
-    const files = {
-      en: 'career-agent-short.md',
-      ru: 'career-agent-short-ru.md'
-    };
-
-    let currentLang = localStorage.getItem('brief-lang') || 'en';
-    const content = document.getElementById('content');
-
-    function setActive(lang) {
-      document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.lang === lang);
-      });
+    const root = document.documentElement, themeBtn = document.getElementById('themeToggle');
+    const paint = () => { themeBtn.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; };
+    themeBtn.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('theme', root.dataset.theme); paint(); });
+    paint();
+    const zoom = document.querySelector('dialog.zoom');
+    if (zoom) {
+      document.querySelectorAll('.step button').forEach(b => b.addEventListener('click', () => { const i = [...b.querySelectorAll('img')].find(x => x.offsetWidth), z = zoom.querySelector('img'); z.src = i.dataset.full || i.src; z.alt = i.alt; zoom.showModal(); }));
+      zoom.addEventListener('click', () => zoom.close());
     }
-
-    function injectProblemVisionTabs() {
-      const headings = [...content.querySelectorAll('h2')];
-      let problemH2 = null, visionH2 = null;
-      headings.forEach(h => {
-        if (/problem|проблема/i.test(h.textContent)) problemH2 = h;
-        if (/product vision|видение продукта/i.test(h.textContent)) visionH2 = h;
-      });
-      if (!problemH2 || !visionH2) return;
-
-      // Collect nodes for each tab
-      const collect = (from, until) => {
-        const nodes = []; let el = from.nextElementSibling;
-        while (el && el !== until) { nodes.push(el); el = el.nextElementSibling; }
-        return nodes;
+  
+    (() => {
+      const evo = document.querySelector('.evo'); if (!evo) return;
+      const map = evo.querySelector('.evo-map'), svg = map.querySelector('svg'), panel = evo.querySelector('.evo-panel'), items = [...evo.querySelectorAll('li')];
+      const wide = matchMedia('(min-width: 901px)'), Y = {p: 122, a: 250, c: 372}, R = 17;
+      const draw = () => {
+        if (!wide.matches) return;
+        const W = map.clientWidth, px = p => W * p / 100, line = (d, o = '') => `<path d="${d}" fill="none" stroke="var(--accent)" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round" ${o}/>`;
+        const end = y => line(`M${W - 9},${y - 5} L${W - 2},${y} L${W - 9},${y + 5}`);
+        svg.innerHTML = line(`M${px(6)},${Y.p - 22} L${px(16)},${Y.p - 22} C${px(22)},${Y.p - 22} ${px(21)},${Y.p} ${px(26)},${Y.p}`) + line(`M${px(16)},${Y.p + 14} C${px(21)},${Y.p + 14} ${px(21)},${Y.p} ${px(26)},${Y.p}`)
+          + line(`M${px(26)},${Y.p} L${W - 2},${Y.p}`) + end(Y.p) + line(`M${px(19)},${Y.a} L${W - 2},${Y.a}`) + end(Y.a) + line(`M${px(16)},${Y.c} L${W - 2},${Y.c}`) + end(Y.c);
       };
-      const nextAfterVision = headings[headings.indexOf(visionH2) + 1] || null;
-      const problemNodes = collect(problemH2, visionH2);
-      const visionNodes  = collect(visionH2, nextAfterVision);
-
-      // Build tabs
-      const wrap = document.createElement('div');
-      wrap.innerHTML = `
-        <div class="sol-tabs">
-          <button class="sol-tab active" data-tab="prob">Problem &amp; Market</button>
-          <button class="sol-tab" data-tab="vis">Product Vision</button>
-        </div>
-        <div class="sol-panel active" data-panel="prob"></div>
-        <div class="sol-panel" data-panel="vis"></div>`;
-
-      problemNodes.forEach(n => wrap.querySelector('[data-panel="prob"]').appendChild(n));
-      visionNodes.forEach(n  => wrap.querySelector('[data-panel="vis"]').appendChild(n));
-
-      visionH2.remove();
-      problemH2.after(wrap);
-
-      wrap.querySelectorAll('.sol-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wrap.querySelectorAll('.sol-tab').forEach(b => b.classList.remove('active'));
-          wrap.querySelectorAll('.sol-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          wrap.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
-        });
-      });
-    }
-
-    function injectDiagramTab() {
-      const headings = content.querySelectorAll('h2');
-      let solutionH2 = null;
-      headings.forEach(h => {
-        if (/solution|how it works|решение/i.test(h.textContent.trim())) solutionH2 = h;
-      });
-      if (!solutionH2) return;
-
-      // Collect nodes between Solution h2 and next h2
-      const nodes = [];
-      let el = solutionH2.nextElementSibling;
-      while (el && el.tagName !== 'H2') {
-        nodes.push(el);
-        el = el.nextElementSibling;
-      }
-
-      // Build tab structure
-      const wrap = document.createElement('div');
-      wrap.innerHTML = `
-        <div class="sol-tabs">
-          <button class="sol-tab active" data-tab="text">Overview</button>
-          <button class="sol-tab" data-tab="flow">System flow</button>
-        </div>
-        <div class="sol-panel active" data-panel="text"></div>
-        <div class="sol-panel sol-diagram" data-panel="flow">
-          <p class="lead">System flow: what happens inside the system at each step, from ingestion to the finished documents.</p>
-          <img src="user-flow.svg" alt="Career Agent system flow diagram">
-        </div>`;
-
-      const textPanel = wrap.querySelector('[data-panel="text"]');
-      nodes.forEach(n => textPanel.appendChild(n));
-      solutionH2.after(wrap);
-
-      wrap.querySelectorAll('.sol-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wrap.querySelectorAll('.sol-tab').forEach(b => b.classList.remove('active'));
-          wrap.querySelectorAll('.sol-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          wrap.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
-        });
-      });
-    }
-
-
-
-    // ── Screens carousel (placed at the end of the Executive Summary section) ──
-    function injectScreens() {
-      const shots = [
-        { src: 'asset/screens/01-inbox.png', cap: 'Inbox: new vacancies arrive by themselves; blockers, reposts and signals are visible before any time is spent.' },
-        { src: 'asset/screens/02-preanalysis.png', cap: 'Before the analysis: the quote that triggers a blocker is highlighted right in the job text.' },
-        { src: 'asset/screens/03-analysis.png', cap: 'Full analysis: fit, North Star, role balance and the recommendation.' },
-        { src: 'asset/screens/04-requirements.png', cap: 'Why apply, why not apply, key barriers and hidden risks.' },
-        { src: 'asset/screens/05-cv.png', cap: 'A tailored CV built from the verified profile (contact line hidden).' },
-        { src: 'asset/screens/06-settings-general.png', cap: 'Settings, General: a choice of colour themes, zoom and text size, notifications (sample data).' },
-        { src: 'asset/screens/07-settings-ai-models.png', cap: 'Settings, AI models: provider, model and thinking effort chosen per phase (sample data).' },
-        { src: 'asset/screens/08-settings-connections.png', cap: 'Settings, Connections: backend address and one-click connection to Claude Desktop (sample data).' }
-      ];
-      const h2 = [...content.querySelectorAll(':scope > h2')].find(h => /executive summary/i.test(h.textContent));
-      if (!h2) return;
-      let last = h2; let el = h2.nextElementSibling;
-      while (el && el.tagName !== 'H2') { if (el.tagName !== 'HR') last = el; el = el.nextElementSibling; }
-      const box = document.createElement('div');
-      box.className = 'shots'; box.tabIndex = 0;
-      box.setAttribute('aria-label', 'Screenshots of the app');
-      box.innerHTML = `
-        <div class="shots-frame">
-          <img alt="">
-          <button class="shots-btn shots-prev" aria-label="Previous screenshot">‹</button>
-          <button class="shots-btn shots-next" aria-label="Next screenshot">›</button>
-        </div>
-        <div class="shots-cap"></div>
-        <div class="shots-dots"></div>`;
-      const img = box.querySelector('img'), cap = box.querySelector('.shots-cap'), dots = box.querySelector('.shots-dots');
-      let i = 0;
-      shots.forEach((s, n) => {
-        const d = document.createElement('button');
-        d.className = 'shots-dot'; d.setAttribute('aria-label', 'Screenshot ' + (n + 1));
-        d.addEventListener('click', () => show(n));
-        dots.appendChild(d);
-      });
-      function show(n) {
-        i = (n + shots.length) % shots.length;
-        img.src = shots[i].src; img.alt = shots[i].cap; cap.textContent = shots[i].cap;
-        dots.querySelectorAll('.shots-dot').forEach((d, k) => d.classList.toggle('active', k === i));
-      }
-      box.querySelector('.shots-prev').addEventListener('click', () => show(i - 1));
-      box.querySelector('.shots-next').addEventListener('click', () => show(i + 1));
-      box.addEventListener('keydown', e => {
-        if (e.key === 'ArrowLeft') show(i - 1);
-        if (e.key === 'ArrowRight') show(i + 1);
-      });
-      show(0);
-      last.after(box);
-    }
-
-    // ── Users section: personas, journey map, user flow (from the template) ──
-    function injectUsers() {
-      const tpl = document.getElementById('users-tpl');
-      if (!tpl) return;
-      const h2 = document.createElement('h2');
-      h2.textContent = 'Who it is for';
-      h2.id = 'users-h2';
-      const wrap = document.createElement('div');
-      wrap.appendChild(tpl.content.cloneNode(true));
-      // The user flow belongs to the Interface section (the path through the app), not to "Who it is for".
-      const ufPanel = wrap.querySelector('[data-panel="uf"]');
-      wrap.querySelector('[data-tab="uf"]').remove();
-      ufPanel.remove();
-      const ifaceH2 = [...content.querySelectorAll(':scope > h2')].find(h => /interface/i.test(h.textContent));
-      if (ifaceH2) {
-        let last = ifaceH2; let el = ifaceH2.nextElementSibling;
-        while (el && el.tagName !== 'H2') { if (el.tagName !== 'HR') last = el; el = el.nextElementSibling; }
-        const ufWrap = document.createElement('div');
-        ufWrap.className = 'users';
-        ufPanel.classList.add('active');
-        ufWrap.appendChild(ufPanel);
-        last.after(ufWrap);
-      }
-      content.appendChild(h2);
-      content.appendChild(wrap);
-      wrap.querySelectorAll('.sol-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          wrap.querySelectorAll('.sol-tab').forEach(b => b.classList.remove('active'));
-          wrap.querySelectorAll('.sol-panel').forEach(p => p.classList.remove('active'));
-          btn.classList.add('active');
-          wrap.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
-        });
-      });
-    }
-
-    // ── Group the sections into top-level tabs by meaning ──
-    function groupTabs() {
-      const groups = [
-        { id: 'overview',  label: 'Overview',  match: /executive summary/i },
-        { id: 'product',   label: 'Product',   match: /how it works|interface|who it is for/i },
-        { id: 'decisions', label: 'Decisions', match: /key decisions|key learnings/i },
-        { id: 'evidence',  label: 'Evidence',  match: /outcomes|unit economics/i }
-      ];
-      const h2s = [...content.querySelectorAll(':scope > h2')];
-      if (h2s.length < 2) return;
-      // sections: each h2 plus the siblings up to the next h2
-      const sections = h2s.map((h, i) => {
-        const nodes = [h]; let el = h.nextElementSibling;
-        while (el && el.tagName !== 'H2') { nodes.push(el); el = el.nextElementSibling; }
-        return { title: h.textContent.trim(), nodes };
-      });
-      const bar = document.createElement('div');
-      bar.className = 'grp-tabs';
-      const panels = {};
-      groups.forEach((g, i) => {
-        const b = document.createElement('button');
-        b.className = 'grp-tab' + (i === 0 ? ' active' : '');
-        b.textContent = g.label; b.dataset.grp = g.id;
-        bar.appendChild(b);
-        const p = document.createElement('div');
-        p.className = 'grp-panel' + (i === 0 ? ' active' : ''); p.dataset.grp = g.id;
-        panels[g.id] = p;
-      });
-      const orphans = [];
-      sections.forEach(s => {
-        const g = groups.find(x => x.match.test(s.title));
-        const target = g ? panels[g.id] : null;
-        s.nodes.forEach(n => (target ? target.appendChild(n) : orphans.push(n)));
-      });
-      // sections with no group stay where they were: after the panels
-      h2s[0].before ? null : null;
-      const anchor = document.createElement('div');
-      content.appendChild(anchor);
-      content.appendChild(bar);
-      groups.forEach(g => content.appendChild(panels[g.id]));
-      orphans.forEach(n => content.appendChild(n));
-      // The active tab lives in the URL hash (#overview, #product...), so a copied link opens the same tab
-      const showGroup = id => {
-        bar.querySelectorAll('.grp-tab').forEach(b => b.classList.toggle('active', b.dataset.grp === id));
-        content.querySelectorAll('.grp-panel').forEach(p => p.classList.toggle('active', p.dataset.grp === id));
-      };
-      const fromHash = () => {
-        const id = location.hash.slice(1);
-        showGroup(groups.some(g => g.id === id) ? id : groups[0].id);
-      };
-      bar.querySelectorAll('.grp-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          showGroup(btn.dataset.grp);
-          // pushState: back/forward works, and the page does not jump to an anchor
-          if (location.hash !== '#' + btn.dataset.grp) history.pushState(null, '', '#' + btn.dataset.grp);
-        });
-      });
-      hashHandler = fromHash;
-      if (location.hash) fromHash();
-    }
-
-    // One hashchange listener for the whole page; groupTabs() re-points it after every (re)load of the brief
-    let hashHandler = null;
-    window.addEventListener('hashchange', () => { if (hashHandler) hashHandler(); });
-
-    function loadBrief(lang) {
-      currentLang = lang;
-      localStorage.setItem('brief-lang', lang);
-      setActive(lang);
-      content.innerHTML = '<p class="state">Loading…</p>';
-      fetch(files[lang], { cache: 'no-cache' })
-        .then(r => {
-          if (!r.ok) throw new Error(r.status);
-          return r.text();
-        })
-        .then(md => {
-          content.innerHTML = marked.parse(md);
-          injectProblemVisionTabs();
-          injectDiagramTab();
-          injectScreens();
-          injectUsers();
-          groupTabs();
-        })
-        .catch(() => {
-          content.innerHTML = '<p class="state">Could not load content. Make sure the .md file is in the same folder.</p>';
-        });
-    }
-
-    // Check which language files exist, hide buttons + dividers for missing ones
-    function initLangs() {
-      const buttons = [...document.querySelectorAll('.lang-btn')];
-      const checks = buttons.map(btn =>
-        fetch(files[btn.dataset.lang], { method: 'HEAD' })
-          .then(r => ({ lang: btn.dataset.lang, ok: r.ok }))
-          .catch(() => ({ lang: btn.dataset.lang, ok: false }))
-      );
-
-      Promise.all(checks).then(results => {
-        const available = results.filter(r => r.ok).map(r => r.lang);
-
-        // Hide buttons for missing files + adjacent dividers
-        const switcher = document.querySelector('.lang-switcher');
-        const children = [...switcher.children];
-        children.forEach(el => {
-          if (el.classList.contains('lang-btn') && !available.includes(el.dataset.lang)) {
-            el.style.display = 'none';
-          }
-        });
-
-        // Hide dividers that are now between two hidden/absent buttons or at edges
-        const visibleBtns = children.filter(el =>
-          el.classList.contains('lang-btn') && available.includes(el.dataset.lang)
-        );
-        // Rebuild: hide all dividers, re-insert only between visible buttons
-        children.filter(el => el.classList.contains('lang-divider'))
-          .forEach(d => d.style.display = 'none');
-        visibleBtns.forEach((btn, i) => {
-          if (i > 0) {
-            // Find the divider between prev visible and this btn
-            let el = btn.previousElementSibling;
-            while (el && !el.classList.contains('lang-btn')) {
-              if (el.classList.contains('lang-divider')) {
-                el.style.display = '';
-                break;
-              }
-              el = el.previousElementSibling;
-            }
-          }
-        });
-
-        // Hide entire switcher if only one lang available
-        if (available.length <= 1) {
-          document.querySelector('.lang-switcher').style.display = 'none';
-        }
-
-        // Pick language: saved pref if available, else first available
-        const lang = available.includes(currentLang) ? currentLang : (available[0] || 'en');
-        loadBrief(lang);
-      });
-    }
-
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-      btn.addEventListener('click', () => loadBrief(btn.dataset.lang));
-    });
-
-    initLangs();
+      const show = li => { items.forEach(x => { const on = x === li; x.classList.toggle('on', on); x.firstElementChild.setAttribute('aria-pressed', on); }); panel.className = 'evo-panel ' + (li.classList.contains('loop') ? 'loop' : ''); panel.innerHTML = li.querySelector('.evo-d').innerHTML; };
+      items.forEach(li => { const b = li.firstElementChild;
+        b.addEventListener('pointerenter', e => { if (wide.matches && e.pointerType === 'mouse') show(li); });
+        b.addEventListener('focus', () => { if (wide.matches) show(li); });
+        b.addEventListener('click', () => { if (wide.matches) show(li); else { const o = li.classList.toggle('open'); b.setAttribute('aria-pressed', o); } }); });
+      const mode = () => { items.forEach(x => { x.classList.remove('on', 'open'); x.firstElementChild.setAttribute('aria-pressed', false); }); if (wide.matches) { draw(); show(items[6]); } };
+      new ResizeObserver(draw).observe(map); wide.addEventListener('change', mode); mode();
+    })();
   </script>
 </body>
 </html>

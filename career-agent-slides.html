@@ -90,6 +90,10 @@
     .shot { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0.5cqw 0.6cqw 0 rgba(0,0,0,0.12); }
     .shot img { display: block; width: 100%; height: auto; }
 
+    .topnav { --accent: #6259c8; display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; } [data-theme="dark"] .topnav { --accent: #7c6fcd; }
+    .topnav a { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 0.45rem 1rem; font-size: 0.9rem; font-weight: 600; } .topnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; } .topnav a.here { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .say { max-width: 80%; font-size: calc(var(--u) * 2.1); line-height: 1.2; padding: 1cqw 1.6cqw; } .say.me { align-self: flex-end; background: var(--teal); }
+
     /* ── Controls under the stage ── */
     .ctl { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
     .ctl button { white-space: nowrap; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.4em 1.1em; font-size: 0.9rem; cursor: pointer; }
@@ -113,6 +117,7 @@
       .dot { width: 0.5rem !important; height: 0.5rem !important; }
       .row.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; }
       .arrow { transform: rotate(90deg); align-self: center; }
+      .slide { --cols: 1fr 1fr; }
       .tag { font-size: 3cqw; bottom: 2.6cqw; }
       .wave { height: 11cqw; }
       .h-xl { font-size: calc(var(--u) * 6.2); }
@@ -123,15 +128,11 @@
 </head>
 <body>
 <div class="page">
-  <div class="top">
-    <a href="career-agent.html">← Full brief</a>
-    <a href="index.html">Portfolio</a>
-  </div>
+  <nav class="topnav" aria-label="Career Agent pages"><a href="index.html">← Portfolio</a><a href="career-agent.html">Product brief</a><a href="career-agent-discovery.html">Discovery</a><a href="career-agent-slides.html" class="here" aria-current="page">Presentation</a></nav>
 
   <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Career Agent presentation">
 
-    <!-- 1 -->
-    <section class="slide active" aria-label="Slide 1 of 9">
+    <section class="slide active" aria-label="Slide 1 of 11">
       <div><span class="chip" style="font-size:calc(var(--u)*2)">AI Career Agent</span></div>
       <div class="grow"><div class="col" style="gap:1.6cqw;">
         <h1 class="hd h-xl">A CV doesn’t get you hired.</h1>
@@ -140,8 +141,7 @@
       </div></div>
     </section>
 
-    <!-- 2 -->
-    <section class="slide" aria-label="Slide 2 of 9">
+    <section class="slide" aria-label="Slide 2 of 11">
       <span class="kick">The problem</span>
       <h2 class="hd h-l">Climbing the <span class="mark">wrong wall</span></h2>
       <div class="grow"><div class="row" style="align-items:center;">
@@ -156,8 +156,7 @@
       </div></div>
     </section>
 
-    <!-- 3 -->
-    <section class="slide" aria-label="Slide 3 of 9">
+    <section class="slide" aria-label="Slide 3 of 11">
       <span class="kick">Why it keeps happening</span>
       <h2 class="hd h-m">Three things go wrong <span class="mark">every time</span></h2>
       <div class="grow"><div class="col" style="width:100%; gap:1.5cqw;">
@@ -175,8 +174,7 @@
       </div></div>
     </section>
 
-    <!-- 4 -->
-    <section class="slide" aria-label="Slide 4 of 9">
+    <section class="slide" aria-label="Slide 4 of 11">
       <span class="kick">The idea</span>
       <h2 class="hd h-l">Decision <span class="mark">before</span> document</h2>
       <p class="sub">Nothing is written until there is a clear go / no-go.</p>
@@ -194,69 +192,94 @@
       <div class="con" style="align-self:flex-start;"><b>Most AI CV tools</b><span>optimize writing the document, not whether it is worth writing.</span></div>
     </section>
 
-    <!-- 5 -->
-    <section class="slide" aria-label="Slide 5 of 9">
+    <section class="slide" aria-label="Slide 5 of 11">
       <span class="kick">How it works</span>
       <h2 class="hd h-l">From a posting to an <span class="mark">invitation</span></h2>
       <div class="grow"><div class="row" style="align-items:stretch;">
-        <div class="box teal" style="flex:1;"><h3>1. Arrives</h3><p>Pulled in by RSS or pasted. Lands in the inbox.</p></div>
-        <div class="box" style="flex:1;"><h3>2. Cheap check</h3><p>A small model flags obvious non-fits.</p></div>
+        <div class="box teal" style="flex:1;"><h3>1. Arrives</h3><p>From job boards, company career pages, or pasted.</p></div>
+        <div class="box" style="flex:1;"><h3>2. Quick check</h3><p>Code and a small model look for what rules you out.</p></div>
         <div class="box dark" style="flex:1;"><h3>3. Analysis</h3><p>Real pain, hidden barriers, fit score.</p></div>
-        <div class="box peach" style="flex:1;"><h3>4. CV + cover</h3><p>Built from real experience, self-reviewed.</p></div>
+        <div class="box peach" style="flex:1;"><h3>4. CV</h3><p>Assembled from lines you have approved. Then the cover letter.</p></div>
       </div></div>
-      <p class="small">You decide twice: <b>apply or skip</b>, and <b>approve or reject</b> the CV.</p>
+      <p class="small">You decide twice before any document: <b>worth analysing?</b> and <b>worth applying?</b></p>
     </section>
 
-    <!-- 6 -->
-    <section class="slide" aria-label="Slide 6 of 9">
+    <section class="slide" aria-label="Slide 6 of 11">
       <div class="grow" style="min-height:0;"><div class="row" style="align-items:center; height:100%;">
         <div class="col lft">
           <span class="kick">What you see</span>
           <h2 class="hd h-m">One screen, <span class="mark">one recommendation</span></h2>
-          <p class="sub">Fit score, North Star, barriers and a plain recommendation.</p>
+          <p class="sub">Fit, barriers, the archetype of the role and a plain recommendation.</p>
         </div>
         <div class="shot" style="flex:1; min-width:0; min-height:0; align-self:center;">
-          <img src="asset/screens/03-analysis.png" alt="The analysis screen of the app: fit score, North Star, barriers, recommendation">
+          <img src="asset/screens/crop-analysis-light.png" alt="The analysis screen of the app: the recommendation, the fit, the barriers and the radar of the role">
         </div>
       </div></div>
     </section>
 
-    <!-- 7 -->
-    <section class="slide" aria-label="Slide 7 of 9">
+    <section class="slide" aria-label="Slide 7 of 11">
+      <span class="kick">The second way to work</span>
+      <h2 class="hd h-l">Or just <span class="mark">talk to it</span></h2>
+      <div class="grow"><div class="row" style="align-items:center;">
+        <div class="col" style="flex:1.7; gap:1cqw; margin-top:1.5cqw;">
+          <div class="box say me">What’s new in the Inbox?</div>
+          <div class="box say">Three vacancies. One has a blocker: the office is in another country.</div>
+          <div class="box say me">Make the CV for the second one, with a shorter summary.</div>
+          <div class="box say">Done. The CV is saved and the PDF is ready.</div>
+        </div>
+        <div class="col" style="flex:1;">
+          <div class="note" style="align-self:flex-start;">32 tools over the same engine, through MCP</div>
+          <p class="small">Screens are better for scanning. A conversation is better for editing.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" aria-label="Slide 8 of 11">
       <span class="kick">Three choices that shaped it</span>
       <h2 class="hd h-m">Spend the <span class="mark">expensive</span> step last</h2>
       <div class="grow"><div class="row">
-        <div class="box" style="flex:1;"><h3>Cheap before smart</h3><p>A vacancy that cannot fit never gets a real AI call.</p></div>
-        <div class="box" style="flex:1;"><h3>Rules vs thinking</h3><p>~43 mixed steps became a handful of real AI decisions.</p></div>
-        <div class="box" style="flex:1;"><h3>Human stays in</h3><p>It never applies on its own. Two calls are yours.</p></div>
+        <div class="box" style="flex:1;"><h3>Cheap before smart</h3><p>The strong model gets only what passed the quick check.</p></div>
+        <div class="box" style="flex:1;"><h3>Code runs the process</h3><p>The model only reads, judges and writes.</p></div>
+        <div class="box" style="flex:1;"><h3>Human stays in</h3><p>It never applies on its own. The decisions and the edits are yours.</p></div>
       </div></div>
       <div class="note" style="align-self:flex-end;">Most “AI problems” were workflow problems</div>
     </section>
 
-    <!-- 8 -->
-    <section class="slide" aria-label="Slide 8 of 9">
+    <section class="slide" aria-label="Slide 9 of 11">
+      <span class="kick">17 turns in seven months</span>
+      <h2 class="hd h-m">Six ideas <span class="mark">tested and dropped</span></h2>
+      <div class="grow"><div class="row keep grid4" style="display:grid; grid-template-columns:var(--cols, repeat(3, 1fr)); gap:1.5cqw;">
+        <div class="con"><b>One agent does it all</b><span>Slow and wrong where plain code has one right answer.</span></div>
+        <div class="con"><b>Decide in Telegram</b><span>A message cannot hold what a decision needs.</span></div>
+        <div class="con"><b>Local models</b><span>The fastest one missed obvious requirements.</span></div>
+        <div class="con"><b>A decision model</b><span>It found 7 blockers of 12. A small Claude model found 10.</span></div>
+        <div class="con"><b>More prompt rules</b><span>The number of edits did not go down.</span></div>
+        <div class="con"><b>AI checks its own CV</b><span>No gain in a blind test, at twice the cost.</span></div>
+      </div></div>
+    </section>
+
+    <section class="slide" aria-label="Slide 10 of 11">
       <span class="kick">Real search, real numbers</span>
       <h2 class="hd h-m">Run on <span class="mark">live vacancies</span>, not demos</h2>
       <div class="grow"><div class="col" style="width:100%; gap:2cqw;">
         <div class="row keep grid4">
-          <div class="box" style="flex:1; text-align:center;"><div class="big n" style="font-size:calc(var(--u)*7.5);">1,850</div><p>vacancies in</p></div>
-          <div class="box" style="flex:1; text-align:center;"><div class="big n" style="font-size:calc(var(--u)*7.5);">257</div><p>analysed</p></div>
-          <div class="box" style="flex:1; text-align:center;"><div class="big n" style="font-size:calc(var(--u)*7.5);">116</div><p>tailored CVs</p></div>
-          <div class="box peach" style="flex:1; text-align:center;"><div class="big n" style="font-size:calc(var(--u)*7.5);">123</div><p>applications sent</p></div>
+          <div class="box" style="flex:1; text-align:center; white-space:nowrap;"><div class="big n" style="font-size:calc(var(--u)*6.2);">2,359</div><p style="white-space:normal;">vacancies collected</p></div>
+          <div class="box" style="flex:1; text-align:center; white-space:nowrap;"><div class="big n" style="font-size:calc(var(--u)*6.2);">352</div><p style="white-space:normal;">analysed in depth</p></div>
+          <div class="box" style="flex:1; text-align:center; white-space:nowrap;"><div class="big n" style="font-size:calc(var(--u)*6.2);">$0.54</div><p style="white-space:normal;">to analyse one vacancy</p></div>
+          <div class="box peach" style="flex:1; text-align:center; white-space:nowrap;"><div class="big n" style="font-size:calc(var(--u)*6.2);">10 → 4</div><p style="white-space:normal;">edits per CV (median)</p></div>
         </div>
-        <p class="small">About <b>$0.32</b> per vacancy, fetch to cover letter (measured on one model generation; it moves as models and prices change). A snapshot since June.</p>
+        <p class="small">In use since June 2026, figures of December 2026. Edits fell when the CV began to be <b>assembled from approved lines</b> instead of written by a model. The price is the average Anthropic API cost with Claude Opus 5.5.</p>
       </div></div>
     </section>
 
-    <!-- 9 -->
-    <section class="slide center" aria-label="Slide 9 of 9">
+    <section class="slide center" aria-label="Slide 11 of 11">
       <div style="display:flex; gap:1.2cqw; flex-wrap:wrap; justify-content:center;" class="hide-m">
         <span class="chip on">Recommendation first</span><span class="chip">CV first</span><span class="chip dash">yours?</span>
       </div>
       <div class="grow center" style="flex-direction:column;"><div class="col" style="gap:1.4cqw; align-items:center;">
         <h2 class="hd h-l">Would you rather get a <span class="mark">recommendation</span> first?</h2>
-        <p class="sub" style="max-width:70%;">The full brief has the decisions, the pipeline and the unit economics.</p>
-        <p class="sub" style="margin-top:0.4cqw;"><a href="career-agent.html" style="color:var(--rust); text-decoration:underline;">Read the full brief →</a></p>
+        <p class="sub" style="max-width:70%;">The brief has the screens, the engine and the decisions behind them.</p>
+        <p class="sub" style="margin-top:0.4cqw;"><a href="career-agent.html" style="color:var(--rust); text-decoration:underline;">Read the product brief →</a></p>
       </div></div>
     </section>
 
