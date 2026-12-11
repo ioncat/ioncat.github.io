@@ -56,7 +56,7 @@ Owner's decision, 2026-12-11: the cards show a strictly product approach. A card
 | Badge | What is the product, and what is inside? | The method |
 | Date | When did the project start? Month and year of the first commit in its earliest repository, the private one included | The date of a release or of the last change |
 | Title | What is it called? | An explanation |
-| Problem (`card-problem`) | Who has the problem and what does it cost them? One or two short sentences | Technology, the solution |
+| Problem (`card-problem`) | What is the whole problem, and what does the product take off the person? About 15 words | Technology; one piece of the problem shown as if it were all of it |
 | Description (`card-body`) | What does the person get, and why is it made this way? | Library and model names, roadmap, commands |
 | Stack | What is it made with? | Anything that is being removed |
 | Method | Which approaches were used? | Narrow technical tricks |
@@ -67,7 +67,7 @@ Owner's decision, 2026-12-11: the cards show a strictly product approach. A card
 1. **Value:** what the person can do now that they couldn't before, or could only do slowly.
 2. **Discovery:** what was learned (from users, from own use, from a test that failed).
 3. **Decision:** what was built, limited or left out because of it. Parts 2 and 3 are the bridge: one must follow from the other.
-4. **Proof:** a number, real use, or the honest stage ("ready for its first pilot clinics"). No proof yet: leave the part out, never invent one.
+4. **Proof**, only when it means something to the reader: a number or a result. What matters to the author alone (how often the author uses it, what the author learned) stays out, and so does the start date, which is already in the corner. No proof: leave the part out, never invent one.
 
 The order of the parts may change when the story reads better.
 
@@ -77,7 +77,8 @@ The order of the parts may change when the story reads better.
 
 - Take every technical word out: is it still clear why a person needs this?
 - Is there a "because of this, we did that" pair? A list of features is not a description.
-- Every fact is traceable to the project's own documents, read in this session.
+- Does every sentence say what it gives the reader? Cut mechanics ("word for word from approved lines").
+- Every fact is traceable to the project's own documents, read in this session. How the project began is the owner's story: ask, don't reconstruct it.
 - Plain B2 English, active voice, no advertising tone, no long dashes.
 
 Cards are approved one at a time: show one card as a "now / proposed" pair, work on it until the owner approves that card, put it on the page, then take the next one. A card that isn't approved never appears on the page, and a yes to one card is not a yes to the others.
