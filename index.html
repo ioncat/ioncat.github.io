@@ -293,27 +293,29 @@
       <div class="card">
         <span class="badge badge-automation" data-i18n="t.auto">Automation</span>
         <div class="card-title" data-i18n="c5.title">AI Career Agent</div>
-        <div class="card-problem" data-i18n="c5.problem">Candidates apply without knowing their competitive fit — and submit CVs that don't address the employer's actual needs.</div>
-        <div class="card-body" data-i18n="c5.body">AI pipeline that flips the sequence: fit assessment before CV generation. Designed with PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) to adapt CV framing per role type. Fit × Attraction matrix gates CV generation. Flutter Desktop client with RSS auto-discovery, local notifications, and human-in-the-loop approval.</div>
+        <div class="card-problem" data-i18n="c5.problem">A CV takes an hour. Whether it was worth it, you learn later.</div>
+        <div class="card-body" data-i18n="c5.body">Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
             <div class="facet-row">
               <span class="stack-chip">Claude API</span>
+              <span class="stack-chip">MCP</span>
               <span class="stack-chip">Flutter</span>
               <span class="stack-chip">FastAPI</span>
               <span class="stack-chip">SQLite</span>
-              <span class="stack-chip">PydanticAI</span>
               <span class="stack-chip">WeasyPrint</span>
             </div>
           </div>
           <div class="facet">
             <div class="facet-label" data-i18n="facet.method">Method</div>
             <div class="facet-row">
-              <span class="tag">Deterministic FSM</span>
-              <span class="tag">Multi-provider AI</span>
+              <span class="tag">Code-driven pipeline</span>
               <span class="tag">Human-in-the-loop</span>
-              <span class="tag">RSS auto-discovery</span>
+              <span class="tag">LLM evaluation</span>
+              <span class="tag">Model per task</span>
+              <span class="tag">Prompt caching</span>
+              <span class="tag">Cost per call</span>
             </div>
           </div>
         </div>
@@ -498,8 +500,8 @@
         'c4.problem': 'Most web content doesn\'t deserve full reading — you need the gist first.',
         'c4.body': 'Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.',
         'c5.title': 'AI Career Agent',
-        'c5.problem': 'Candidates apply without knowing their competitive fit — and submit CVs that don\'t address the employer\'s actual needs.',
-        'c5.body': 'AI pipeline that flips the sequence: fit assessment before CV generation. Designed with PM archetype logic (Delivery vs. Discovery, Executor vs. Founder Proxy, Enterprise vs. Startup, B2B vs. B2C, Growth vs. Support) to adapt CV framing per role type. Fit × Attraction matrix gates CV generation. Flutter Desktop client with RSS auto-discovery, local notifications, and human-in-the-loop approval.',
+        'c5.problem': 'A CV takes an hour. Whether it was worth it, you learn later.',
+        'c5.body': 'Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.',
         'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
         'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
         't.case': 'Product case', 't.decisions': 'Decision records', 't.multi': 'Multi-agent', 't.auto': 'Automation',
