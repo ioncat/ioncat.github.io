@@ -157,6 +157,7 @@
       transition: border-color var(--transition), background var(--transition);
     }
     .card:hover { border-color: var(--accent); }
+    .card[id] { scroll-margin-top: 4rem; }
     .card-title { font-size: 1.05rem; font-weight: 600; }
     .card-problem { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
     .card-body { font-size: 0.92rem; line-height: 1.6; flex: 1; }
@@ -250,10 +251,10 @@
     <div class="cards">
 
       <div class="card">
-        <span class="badge badge-web">Web app · Product case</span>
+        <span class="badge badge-web">Web app · Zero to One</span>
         <div class="card-title" data-i18n="c1.title">Dental Scheduling MVP</div>
-        <div class="card-problem" data-i18n="c1.problem">Small clinics run scheduling on Google Calendar — no role separation, no patient records, no booking rules. Double bookings and missed appointments are the norm.</div>
-        <div class="card-body" data-i18n="c1.body">Full Product Owner case: problem discovery → 5 decision records → 28 user stories → working MVP. Appointment scheduling with availability enforcement, patient lifecycle, and role-based access — built on documented product decisions.</div>
+        <div class="card-problem" data-i18n="c1.problem">Can a Product Owner take a product from zero to one without a single programmer?</div>
+        <div class="card-body" data-i18n="c1.body">I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -268,6 +269,8 @@
           <div class="facet">
             <div class="facet-label" data-i18n="facet.method">Method</div>
             <div class="facet-row">
+              <span class="tag">Spec-Driven Development</span>
+              <span class="tag">AI agent development</span>
               <span class="tag" data-i18n="t.dbrules">DB-enforced rules</span>
               <span class="tag" data-i18n="t.decisions">Decision records</span>
               <span class="tag">User stories</span>
@@ -279,7 +282,9 @@
         </div>
         <div class="card-footer">
           <div class="card-links">
-            <a class="card-link" href="https://github.com/ioncat/dental-scheduling-mvp" target="_blank" rel="noopener" data-i18n="link.view">GitHub →</a>
+            <a class="card-link" style="padding: 0 1rem;" href="https://github.com/ioncat/dental-scheduling-mvp" target="_blank" rel="noopener" data-i18n="link.view">GitHub →</a>
+            <div style="width:1px; height:0.9em; background:var(--border); align-self:center;"></div>
+            <a class="card-link" style="padding: 0 1rem;" href="#teamkit">How it evolved: TeamKit →</a>
           </div>
         </div>
       </div>
@@ -396,7 +401,7 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="teamkit">
         <span class="badge badge-plugin">Claude Code plugin · Multi-agent</span>
         <div class="card-title">TeamKit</div>
         <div class="card-problem" data-i18n="c6.problem">One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.</div>
@@ -487,8 +492,8 @@
         'hero.sub': 'Hands-on projects exploring product thinking, AI workflows, and local and cloud AI models. Each case documents the problem, decisions, and delivery — built to explore ideas and technology.',
         'section.projects': 'Selected Projects',
         'c1.title': 'Dental Scheduling MVP',
-        'c1.problem': 'Small clinics run scheduling on Google Calendar — no role separation, no patient records, no booking rules. Double bookings and missed appointments are the norm.',
-        'c1.body': 'Full Product Owner case: problem discovery → 5 decision records → 28 user stories → working MVP. Appointment scheduling with availability enforcement, patient lifecycle, and role-based access — built on documented product decisions.',
+        'c1.problem': 'Can a Product Owner take a product from zero to one without a single programmer?',
+        'c1.body': 'I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.',
         'c2.problem': 'Large link collections are unmanageable without consistent categorization.',
         'c2.body': 'Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.',
         'c3.problem': 'You can\'t check if a video is worth watching without watching it.',
