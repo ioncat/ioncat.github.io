@@ -157,7 +157,6 @@
       transition: border-color var(--transition), background var(--transition);
     }
     .card:hover { border-color: var(--accent); }
-    .card[id] { scroll-margin-top: 4rem; }
     .card-title { font-size: 1.05rem; font-weight: 600; }
     .card-problem { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
     .card-body { font-size: 0.92rem; line-height: 1.6; flex: 1; }
@@ -244,17 +243,17 @@
         <span class="hero-byline">· Alex Bondarenko</span>
       </div>
       <h1 data-i18n-html="hero.title">Product Experiments:<br><span class="highlight">AI, Automation & Tools</span></h1>
-      <p data-i18n="hero.sub">Products built around real problems by one product person with AI agents, no programmers involved. Each one shows the whole path: whose problem it is, what I learned, what I decided and what shipped.</p>
+      <p data-i18n="hero.sub">Hands-on projects exploring product thinking, AI workflows, and local and cloud AI models. Each case documents the problem, decisions, and delivery — built to explore ideas and technology.</p>
     </header>
 
     <div class="section-label" data-i18n="section.projects">Selected Projects</div>
     <div class="cards">
 
       <div class="card">
-        <span class="badge badge-web">Web app · Zero to One</span>
+        <span class="badge badge-web">Web app · Product case</span>
         <div class="card-title" data-i18n="c1.title">Dental Scheduling MVP</div>
-        <div class="card-problem" data-i18n="c1.problem">Can a Product Owner take a product from zero to one without a single programmer?</div>
-        <div class="card-body" data-i18n="c1.body">I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.</div>
+        <div class="card-problem" data-i18n="c1.problem">Small clinics run scheduling on Google Calendar — no role separation, no patient records, no booking rules. Double bookings and missed appointments are the norm.</div>
+        <div class="card-body" data-i18n="c1.body">Full Product Owner case: problem discovery → 5 decision records → 28 user stories → working MVP. Appointment scheduling with availability enforcement, patient lifecycle, and role-based access — built on documented product decisions.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -269,8 +268,6 @@
           <div class="facet">
             <div class="facet-label" data-i18n="facet.method">Method</div>
             <div class="facet-row">
-              <span class="tag">Spec-Driven Development</span>
-              <span class="tag">AI agent development</span>
               <span class="tag" data-i18n="t.dbrules">DB-enforced rules</span>
               <span class="tag" data-i18n="t.decisions">Decision records</span>
               <span class="tag">User stories</span>
@@ -282,9 +279,7 @@
         </div>
         <div class="card-footer">
           <div class="card-links">
-            <a class="card-link" style="padding: 0 1rem;" href="https://github.com/ioncat/dental-scheduling-mvp" target="_blank" rel="noopener" data-i18n="link.view">GitHub →</a>
-            <div style="width:1px; height:0.9em; background:var(--border); align-self:center;"></div>
-            <a class="card-link" style="padding: 0 1rem;" href="#teamkit">How it evolved: TeamKit →</a>
+            <a class="card-link" href="https://github.com/ioncat/dental-scheduling-mvp" target="_blank" rel="noopener" data-i18n="link.view">GitHub →</a>
           </div>
         </div>
       </div>
@@ -293,7 +288,7 @@
         <span class="badge badge-desktop">Desktop app · AI pipeline</span>
         <div class="card-title" data-i18n="c5.title">AI Career Agent</div>
         <div class="card-problem" data-i18n="c5.problem">A CV takes an hour. Whether it was worth it, you learn later.</div>
-        <div class="card-body" data-i18n="c5.body">It started as a tool that writes CVs faster. The real question turned out to come earlier: should you apply at all? So the app first finds the requirements that rule you out, each with its quote, and gives a plain recommendation. Then it assembles the CV word for word from lines you approved. In daily use since June 2026.</div>
+        <div class="card-body" data-i18n="c5.body">Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -330,8 +325,8 @@
       <div class="card">
         <span class="badge badge-web">Web app · Local AI</span>
         <div class="card-title">YT Summarizer</div>
-        <div class="card-problem" data-i18n="c3.problem">You have to watch a video to find out if it was worth watching.</div>
-        <div class="card-body" data-i18n="c3.body">Read the main idea first, then decide: watch it, read it or ask questions about it. One kind of summary didn't work for everything: news can be cut short, a lecture can't. So the app chooses the mode itself and keeps every chapter of a course. Works in the browser or from a chat with Claude.</div>
+        <div class="card-problem" data-i18n="c3.problem">You can't check if a video is worth watching without watching it.</div>
+        <div class="card-body" data-i18n="c3.body">YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -367,8 +362,8 @@
       <div class="card">
         <span class="badge badge-web">Web app · Local AI</span>
         <div class="card-title">Web Page Classifier</div>
-        <div class="card-problem" data-i18n="c2.problem">You saved thousands of links, and now you can't find the one you need.</div>
-        <div class="card-body" data-i18n="c2.body">Paste your links and get a library sorted by topic, with search. At first the AI invented its own topics and filled the list with 288 useless ones. So now it picks from a fixed list, and a topic you corrected by hand is never changed back. More than 6,000 links are sorted this way.</div>
+        <div class="card-problem" data-i18n="c2.problem">Large link collections are unmanageable without consistent categorization.</div>
+        <div class="card-body" data-i18n="c2.body">Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -401,11 +396,11 @@
         </div>
       </div>
 
-      <div class="card" id="teamkit">
+      <div class="card">
         <span class="badge badge-plugin">Claude Code plugin · Multi-agent</span>
         <div class="card-title">TeamKit</div>
-        <div class="card-problem" data-i18n="c6.problem">Ask one AI agent to do everything, and it forgets, drifts and checks its own work.</div>
-        <div class="card-body" data-i18n="c6.body">Gives one product person a full delivery team: product, analysis, development, review and testing as separate agents. Each task starts with the user's problem and acceptance criteria, and nobody approves their own work. Money, live data and irreversible steps always wait for your decision. The method began with one agent on Dental Scheduling MVP and became a team on Career Agent: 190+ delivered tasks, 8,000+ automated tests.</div>
+        <div class="card-problem" data-i18n="c6.problem">One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.</div>
+        <div class="card-body" data-i18n="c6.body">A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -439,8 +434,8 @@
       <div class="card">
         <span class="badge badge-extension">Browser extension · Local AI</span>
         <div class="card-title">AI Onpage Summarizer</div>
-        <div class="card-problem" data-i18n="c4.problem">Most pages aren't worth reading to the end, but you find that out at the end.</div>
-        <div class="card-body" data-i18n="c4.body">Get the gist of any page in a side panel, then decide whether to read it. Select one paragraph to summarize only that, or ask follow-up questions in the same window. Results depend on the model, so you can rate the good ones and hide the weak ones. With a local model, the text never leaves your computer.</div>
+        <div class="card-problem" data-i18n="c4.problem">Most web content doesn't deserve full reading — you need the gist first.</div>
+        <div class="card-body" data-i18n="c4.body">Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -489,22 +484,22 @@
       en: {
         'hero.label': 'Portfolio',
         'hero.title': 'Product Experiments:<br><span class="highlight">AI, Automation & Tools</span>',
-        'hero.sub': 'Products built around real problems by one product person with AI agents, no programmers involved. Each one shows the whole path: whose problem it is, what I learned, what I decided and what shipped.',
+        'hero.sub': 'Hands-on projects exploring product thinking, AI workflows, and local and cloud AI models. Each case documents the problem, decisions, and delivery — built to explore ideas and technology.',
         'section.projects': 'Selected Projects',
         'c1.title': 'Dental Scheduling MVP',
-        'c1.problem': 'Can a Product Owner take a product from zero to one without a single programmer?',
-        'c1.body': 'I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.',
-        'c2.problem': 'You saved thousands of links, and now you can\'t find the one you need.',
-        'c2.body': 'Paste your links and get a library sorted by topic, with search. At first the AI invented its own topics and filled the list with 288 useless ones. So now it picks from a fixed list, and a topic you corrected by hand is never changed back. More than 6,000 links are sorted this way.',
-        'c3.problem': 'You have to watch a video to find out if it was worth watching.',
-        'c3.body': 'Read the main idea first, then decide: watch it, read it or ask questions about it. One kind of summary didn\'t work for everything: news can be cut short, a lecture can\'t. So the app chooses the mode itself and keeps every chapter of a course. Works in the browser or from a chat with Claude.',
-        'c4.problem': 'Most pages aren\'t worth reading to the end, but you find that out at the end.',
-        'c4.body': 'Get the gist of any page in a side panel, then decide whether to read it. Select one paragraph to summarize only that, or ask follow-up questions in the same window. Results depend on the model, so you can rate the good ones and hide the weak ones. With a local model, the text never leaves your computer.',
+        'c1.problem': 'Small clinics run scheduling on Google Calendar — no role separation, no patient records, no booking rules. Double bookings and missed appointments are the norm.',
+        'c1.body': 'Full Product Owner case: problem discovery → 5 decision records → 28 user stories → working MVP. Appointment scheduling with availability enforcement, patient lifecycle, and role-based access — built on documented product decisions.',
+        'c2.problem': 'Large link collections are unmanageable without consistent categorization.',
+        'c2.body': 'Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.',
+        'c3.problem': 'You can\'t check if a video is worth watching without watching it.',
+        'c3.body': 'YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.',
+        'c4.problem': 'Most web content doesn\'t deserve full reading — you need the gist first.',
+        'c4.body': 'Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.',
         'c5.title': 'AI Career Agent',
         'c5.problem': 'A CV takes an hour. Whether it was worth it, you learn later.',
-        'c5.body': 'It started as a tool that writes CVs faster. The real question turned out to come earlier: should you apply at all? So the app first finds the requirements that rule you out, each with its quote, and gives a plain recommendation. Then it assembles the CV word for word from lines you approved. In daily use since June 2026.',
-        'c6.problem': 'Ask one AI agent to do everything, and it forgets, drifts and checks its own work.',
-        'c6.body': 'Gives one product person a full delivery team: product, analysis, development, review and testing as separate agents. Each task starts with the user\'s problem and acceptance criteria, and nobody approves their own work. Money, live data and irreversible steps always wait for your decision. The method began with one agent on Dental Scheduling MVP and became a team on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
+        'c5.body': 'Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.',
+        'c6.problem': 'One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.',
+        'c6.body': 'A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.',
         't.decisions': 'Decision records',
         't.dbrules': 'DB-enforced rules',
         'facet.stack': 'Stack', 'facet.method': 'Method',
