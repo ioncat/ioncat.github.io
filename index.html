@@ -337,12 +337,12 @@
 
       <div class="card">
         <div class="card-top">
-          <span class="badge badge-web">Web app · Local AI</span>
+          <span class="badge badge-web">Web app · AI pipeline</span>
           <time class="card-date" datetime="2026-04" title="Started in Apr 2026">Apr 2026</time>
         </div>
         <div class="card-title">YT Summarizer</div>
-        <div class="card-problem" data-i18n="c3.problem">You can't check if a video is worth watching without watching it.</div>
-        <div class="card-body" data-i18n="c3.body">YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.</div>
+        <div class="card-problem" data-i18n="c3.problem">Hours of video, minutes of substance. The app finds the substance, you decide what to watch.</div>
+        <div class="card-body" data-i18n="c3.body">Turns a YouTube video or your own recording into clean text, a short summary and a mind map, and answers your questions about it. One kind of summary didn't work for everything: news can be cut short, a lecture can't. So the app picks the right one itself and keeps every chapter of a course. You choose which AI does the work: a local model or your own agent, connected through MCP.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -516,8 +516,8 @@
         'c1.body': 'I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.',
         'c2.problem': 'Large link collections are unmanageable without consistent categorization.',
         'c2.body': 'Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.',
-        'c3.problem': 'You can\'t check if a video is worth watching without watching it.',
-        'c3.body': 'YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.',
+        'c3.problem': 'Hours of video, minutes of substance. The app finds the substance, you decide what to watch.',
+        'c3.body': 'Turns a YouTube video or your own recording into clean text, a short summary and a mind map, and answers your questions about it. One kind of summary didn\'t work for everything: news can be cut short, a lecture can\'t. So the app picks the right one itself and keeps every chapter of a course. You choose which AI does the work: a local model or your own agent, connected through MCP.',
         'c4.problem': 'Most web content doesn\'t deserve full reading — you need the gist first.',
         'c4.body': 'Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.',
         'c5.title': 'AI Career Agent',
