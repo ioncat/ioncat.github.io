@@ -377,12 +377,12 @@
 
       <div class="card">
         <div class="card-top">
-          <span class="badge badge-web">Web app · Local AI</span>
+          <span class="badge badge-web">Web app · AI experiment</span>
           <time class="card-date" datetime="2026-03" title="Started in Mar 2026">Mar 2026</time>
         </div>
         <div class="card-title">Web Page Classifier</div>
-        <div class="card-problem" data-i18n="c2.problem">Large link collections are unmanageable without consistent categorization.</div>
-        <div class="card-body" data-i18n="c2.body">Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.</div>
+        <div class="card-problem" data-i18n="c2.problem">Can AI bring order to thousands of saved links?</div>
+        <div class="card-body" data-i18n="c2.body">An experiment on my own collection. Generative AI alone isn't enough: it invents hundreds of similar topics and can file the same link differently each time. So I made the sorting predictable: a fixed list of topics, rules for well-known sites, and manual corrections the AI can't overwrite. The result is a library sorted by topic, with search. The next stage is a small model trained on this library, which gives the same answer every time and doesn't need a powerful computer.</div>
         <div class="facets">
           <div class="facet">
             <div class="facet-label" data-i18n="facet.stack">Stack</div>
@@ -514,8 +514,8 @@
         'c1.title': 'Dental Scheduling MVP',
         'c1.problem': 'Can a Product Owner take a product from zero to one without a single programmer?',
         'c1.body': 'I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.',
-        'c2.problem': 'Large link collections are unmanageable without consistent categorization.',
-        'c2.body': 'Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.',
+        'c2.problem': 'Can AI bring order to thousands of saved links?',
+        'c2.body': 'An experiment on my own collection. Generative AI alone isn\'t enough: it invents hundreds of similar topics and can file the same link differently each time. So I made the sorting predictable: a fixed list of topics, rules for well-known sites, and manual corrections the AI can\'t overwrite. The result is a library sorted by topic, with search. The next stage is a small model trained on this library, which gives the same answer every time and doesn\'t need a powerful computer.',
         'c3.problem': 'Hours of video, minutes of substance. The app finds the substance, you decide what to watch.',
         'c3.body': 'Turns a YouTube video or your own recording into clean text, a short summary and a mind map, and answers your questions about it. One kind of summary didn\'t work for everything: news can be cut short, a lecture can\'t. So the app picks the right one itself and keeps every chapter of a course. You choose which AI does the work: a local model or your own agent, connected through MCP.',
         'c4.problem': 'Most web content doesn\'t deserve full reading — you need the gist first.',
