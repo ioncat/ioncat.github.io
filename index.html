@@ -158,6 +158,8 @@
     }
     .card:hover { border-color: var(--accent); }
     .card[id] { scroll-margin-top: 4rem; }
+    .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.5rem; }
+    .card-date { margin-left: auto; font-size: 0.75rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .card-title { font-size: 1.05rem; font-weight: 600; }
     .card-problem { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
     .card-body { font-size: 0.92rem; line-height: 1.6; flex: 1; }
@@ -251,7 +253,10 @@
     <div class="cards">
 
       <div class="card">
-        <span class="badge badge-web">Web app · Zero to One</span>
+        <div class="card-top">
+          <span class="badge badge-web">Web app · Zero to One</span>
+          <time class="card-date" datetime="2026-02" title="Started in Feb 2026">Feb 2026</time>
+        </div>
         <div class="card-title" data-i18n="c1.title">Dental Scheduling MVP</div>
         <div class="card-problem" data-i18n="c1.problem">Can a Product Owner take a product from zero to one without a single programmer?</div>
         <div class="card-body" data-i18n="c1.body">I noticed that small dental clinics plan visits in Google Calendar and end up with double bookings, so I designed a replacement. Discovery, scope, product decisions and system rules came first. Then one AI agent built it from those specs, story after story, with tests: 28 of 28 user stories, a working product. This is spec-driven development, not vibe coding, and it later grew into my own method, TeamKit.</div>
@@ -290,7 +295,10 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-desktop">Desktop app · AI pipeline</span>
+        <div class="card-top">
+          <span class="badge badge-desktop">Desktop app · AI pipeline</span>
+          <time class="card-date" datetime="2026-05" title="Started in May 2026">May 2026</time>
+        </div>
         <div class="card-title" data-i18n="c5.title">AI Career Agent</div>
         <div class="card-problem" data-i18n="c5.problem">A CV takes an hour. Whether it was worth it, you learn later.</div>
         <div class="card-body" data-i18n="c5.body">Answers "should you apply at all?" before any CV is written. It collects vacancies, finds the requirements that rule you out and shows each one with its quote, then gives a fit score and a plain recommendation. The CV is assembled word for word from lines the user has approved. Works as a desktop app or from a chat with Claude. In daily use since June 2026.</div>
@@ -328,7 +336,10 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-web">Web app · Local AI</span>
+        <div class="card-top">
+          <span class="badge badge-web">Web app · Local AI</span>
+          <time class="card-date" datetime="2026-04" title="Started in Apr 2026">Apr 2026</time>
+        </div>
         <div class="card-title">YT Summarizer</div>
         <div class="card-problem" data-i18n="c3.problem">You can't check if a video is worth watching without watching it.</div>
         <div class="card-body" data-i18n="c3.body">YT Summarizer solves this: read the content of any YouTube video before deciding to watch it at all. A full-stack AI app with three summarization strategies, auto-selected by content length. Check the value first — then decide: watch in full, read the text, or chat with it.</div>
@@ -365,7 +376,10 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-web">Web app · Local AI</span>
+        <div class="card-top">
+          <span class="badge badge-web">Web app · Local AI</span>
+          <time class="card-date" datetime="2026-03" title="Started in Mar 2026">Mar 2026</time>
+        </div>
         <div class="card-title">Web Page Classifier</div>
         <div class="card-problem" data-i18n="c2.problem">Large link collections are unmanageable without consistent categorization.</div>
         <div class="card-body" data-i18n="c2.body">Large link collections lose structure — manual labeling fails, cloud AI models too costly. Built a local AI classification pipeline (Ollama), empirically compared 7 models using agreement rate as quality signal, optimized with domain rules. Includes a FastAPI web UI for browsing, searching, and manually correcting categories. Fine-tunes a supervised xlm-roberta-base classifier on the labeled data. Roadmap: deploy the classifier to production with confidence-based fallback to the AI model.</div>
@@ -402,7 +416,10 @@
       </div>
 
       <div class="card" id="teamkit">
-        <span class="badge badge-plugin">Claude Code plugin · Multi-agent</span>
+        <div class="card-top">
+          <span class="badge badge-plugin">Claude Code plugin · Multi-agent</span>
+          <time class="card-date" datetime="2026-10" title="Started in Oct 2026">Oct 2026</time>
+        </div>
         <div class="card-title">TeamKit</div>
         <div class="card-problem" data-i18n="c6.problem">One AI agent doing everything mixes product, code, review and tests in one context: it forgets, drifts and grades its own work.</div>
         <div class="card-body" data-i18n="c6.body">A starter kit that turns Claude Code into a delivery team: product, analysis, CTO, developers, Reviewer and QA work as separate agent sessions and hand work over through files and a tracker. /teamkit:init runs a product-agent interview and generates the project; /teamkit:adopt adds TeamKit to an existing repo without changing anything in it, with a manifest and an undo. Proven on Career Agent: 190+ delivered tasks, 8,000+ automated tests.</div>
@@ -437,7 +454,10 @@
       </div>
 
       <div class="card">
-        <span class="badge badge-extension">Browser extension · Local AI</span>
+        <div class="card-top">
+          <span class="badge badge-extension">Browser extension · Local AI</span>
+          <time class="card-date" datetime="2026-03" title="Started in Mar 2026">Mar 2026</time>
+        </div>
         <div class="card-title">AI Onpage Summarizer</div>
         <div class="card-problem" data-i18n="c4.problem">Most web content doesn't deserve full reading — you need the gist first.</div>
         <div class="card-body" data-i18n="c4.body">Summarizes any web page using a local AI model (Ollama) — no API keys, you decide where your data goes. Chrome extension with deliberate UX: right-click selection, auto-open viewer, model rating system, custom prompt templates.</div>

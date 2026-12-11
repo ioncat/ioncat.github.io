@@ -13,7 +13,10 @@ Each card in `.cards` follows this layout, in this order:
 
 ```html
 <div class="card">
-  <span class="badge badge-web">Product form · What is inside</span>
+  <div class="card-top">
+    <span class="badge badge-web">Product form · What is inside</span>
+    <time class="card-date" datetime="2026-02" title="Started in Feb 2026">Feb 2026</time>
+  </div>
   <div class="card-title">Project Name</div>
   <div class="card-problem" data-i18n="...">Problem sentence</div>
   <div class="card-body" data-i18n="...">Value, discovery, decision, proof</div>
@@ -51,6 +54,7 @@ Owner's decision, 2026-12-11: the cards show a strictly product approach. A card
 | Block | Question it answers | What doesn't belong there |
 |---|---|---|
 | Badge | What is the product, and what is inside? | The method |
+| Date | When did the project start? Month and year of the first commit in its earliest repository, the private one included | The date of a release or of the last change |
 | Title | What is it called? | An explanation |
 | Problem (`card-problem`) | Who has the problem and what does it cost them? One or two short sentences | Technology, the solution |
 | Description (`card-body`) | What does the person get, and why is it made this way? | Library and model names, roadmap, commands |
