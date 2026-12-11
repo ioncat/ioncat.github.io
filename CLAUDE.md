@@ -74,7 +74,7 @@ The order of the parts may change when the story reads better.
 - Every fact is traceable to the project's own documents, read in this session.
 - Plain B2 English, active voice, no advertising tone, no long dashes.
 
-A new or changed text goes to the owner as a "now / proposed" pair first. It goes to the page only after a yes.
+Cards are approved one at a time: show one card as a "now / proposed" pair, work on it until the owner approves that card, put it on the page, then take the next one. A card that isn't approved never appears on the page, and a yes to one card is not a yes to the others.
 
 ## MANDATORY: Adding a new project card or updating an existing one
 
