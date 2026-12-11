@@ -77,7 +77,7 @@
     .box p { font-size: calc(var(--u) * 2); line-height: 1.25; margin-top: 0.4cqw; }
     .chip { display: inline-block; background: var(--card); border: 1.5px solid var(--ink); border-radius: 9px 11px 9px 12px; padding: 0.4cqw 1.5cqw; font-size: calc(var(--u) * 2.2); }
     .chip.on { background: var(--teal); }
-    .chip.dash { border-style: dashed; border-color: var(--rust); color: var(--rust); background: transparent; }
+    .chip.dash { border-style: dashed; border-color: var(--rust); color: var(--rust); background: transparent; text-wrap: balance; }
     .con { background: var(--con-bg); border: 1.5px solid var(--con-line); border-radius: 6px 8px 6px 9px; padding: 1.1cqw 1.6cqw; transform: rotate(0.6deg); box-shadow: 0.3cqw 0.4cqw 0 rgba(0,0,0,0.08); }
     .con b { font-family: "Caveat Brush", "Patrick Hand", cursive; font-weight: 400; font-size: calc(var(--u) * 2.6); color: var(--con-line); display: block; line-height: 1.1; }
     .con span { font-size: calc(var(--u) * 2); line-height: 1.25; display: block; }
@@ -116,7 +116,7 @@
       .dots { gap: 0.3rem; }
       .dot { width: 0.5rem !important; height: 0.5rem !important; }
       .row.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5cqw; }
-      .arrow { transform: rotate(90deg); align-self: center; }
+      .arrow { transform: rotate(90deg); align-self: center; font-size: calc(var(--u) * 3); line-height: 0.75; }
       .slide { --cols: 1fr 1fr; }
       .tag { font-size: 3cqw; bottom: 2.6cqw; }
       .wave { height: 11cqw; }
@@ -186,7 +186,7 @@
         <div class="col" style="flex:1; align-items:flex-start;">
           <div class="chip on">apply</div>
           <div class="chip">take a chance</div>
-          <div class="chip dash">decline = stop. no CV, no cost</div>
+          <div class="chip dash">decline = the advice is to skip it. You have the last word</div>
         </div>
       </div></div>
       <div class="con" style="align-self:flex-start;"><b>Most AI CV tools</b><span>optimize writing the document, not whether it is worth writing.</span></div>
